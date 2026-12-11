@@ -780,6 +780,19 @@
     var fromEmail = params.get("s") === "1" && /^[a-z0-9]{7}$/i.test(params.get("r") || "");
     var invitedBy = fromEmail ? "" : (params.get("r") || "");
     if (fromEmail) ref = "email";
+    // The owner's own browsers: opening withrook.app/?me=1 once stops this browser from sending page stats, so the
+    // owner's visits never count toward the busy-day alert (?me=0 undoes it). Nothing is stored for anyone else.
+    var isMe = false;
+    try {
+      if (params.get("me") === "1") localStorage.setItem("rook_me", "1");
+      else if (params.get("me") === "0") localStorage.removeItem("rook_me");
+      isMe = localStorage.getItem("rook_me") === "1";
+      if (params.has("me") && history.replaceState) {
+        params.delete("me");
+        var rest = params.toString();
+        history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+      }
+    } catch (e) {}
 
     // Where and on what, read quietly (Tye picked no form field): the browser's time zone, which the server turns
     // into a country, and iPhone / iPad / Android / computer, so the launch email goes to the right people.
@@ -803,6 +816,7 @@
       if (queue.length >= 20) flush();
     }
     function flush() {
+      if (isMe) { queue.length = 0; return; }
       if (!queue.length) return;
       var body = { sid: sid, events: queue.splice(0, 40), w: window.innerWidth };
       if (!sentView) {
