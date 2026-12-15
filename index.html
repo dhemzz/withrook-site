@@ -62,8 +62,8 @@
     font: inherit; font-size: 16px; outline: none;
     -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   }
-  input[type=email]::placeholder::placeholder { color: var(--faint); }
-  input[type=email]:focus:focus { border-color: rgba(255,95,88,0.7); }
+  input[type=email]::placeholder { color: var(--faint); }
+  input[type=email]:focus { border-color: rgba(255,95,88,0.7); }
   button {
     height: 52px; padding: 0 22px; border: 0; border-radius: 26px; cursor: pointer;
     background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 16px; font-weight: 650; white-space: nowrap;
@@ -371,7 +371,7 @@
 
   /* Glass without outlines (chips, pills, inputs, cards), a 1px top highlight instead, like the app's light glass. */
   input[type=email] { border-color: transparent; background: var(--surface); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
-  input[type=email]:focus:focus { border-color: rgba(247,246,244,0.28); }
+  input[type=email]:focus { border-color: rgba(247,246,244,0.28); }
   button { color: var(--accent-ink); }
   .chip { border: 0; background: var(--surface); }
   .chip:not(.on) { color: var(--text); }
