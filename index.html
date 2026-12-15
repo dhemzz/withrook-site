@@ -7,7 +7,7 @@
 <meta name="description" content="Share a TikTok, Reel or YouTube video to Rook. It turns it into steps, lists and key points, files it for you, and brings it back when you need it.">
 <meta name="theme-color" content="#0A0908">
 <meta property="og:title" content="Rook · The videos you save, actually used">
-<meta property="og:description" content="Rook turns the videos you save into steps, lists and key points, and brings them back when you need them. Join the early access list.">
+<meta property="og:description" content="Rook turns the videos you save into steps, lists and key points, and brings them back when you need them. Join the list: the first 25 get the beta.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rook: the videos you save, actually used">
@@ -54,17 +54,16 @@
   h1 em { font-style: normal; color: var(--accent); }
   .lead { font-size: clamp(17px, 2vw, 20px); line-height: 1.5; color: var(--muted); margin: 0 0 30px; max-width: 34ch; }
   form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 460px; }
-  form input[name=first] { flex: 1 1 130px; }
-  form input[type=email] { flex: 2 1 200px; }
+  form input[type=email] { flex: 1 1 100%; }
   form button { flex: 1 1 100%; }
-  input[type=email], input[name=first] {
+  input[type=email] {
     min-width: 0; height: 52px; padding: 0 18px; border-radius: 26px;
     border: 1px solid var(--stroke); background: var(--surface); color: var(--text);
     font: inherit; font-size: 16px; outline: none;
     -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   }
-  input[type=email]::placeholder, input[name=first]::placeholder { color: var(--faint); }
-  input[type=email]:focus, input[name=first]:focus { border-color: rgba(255,95,88,0.7); }
+  input[type=email]::placeholder { color: var(--faint); }
+  input[type=email]:focus { border-color: rgba(255,95,88,0.7); }
   button {
     height: 52px; padding: 0 22px; border: 0; border-radius: 26px; cursor: pointer;
     background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 16px; font-weight: 650; white-space: nowrap;
@@ -323,7 +322,7 @@
     .trio { grid-template-columns: 1fr; gap: 48px; }
   }
   @media (max-width: 420px) {
-    form input[name=first], form input[type=email] { flex: 1 1 100%; }
+    form input[type=email] { flex: 1 1 100%; }
   }
 
   /* ===== 2026-11 app look =====
@@ -371,8 +370,8 @@
   .ui .sb { background: transparent; }
 
   /* Glass without outlines (chips, pills, inputs, cards), a 1px top highlight instead, like the app's light glass. */
-  input[type=email], input[name=first] { border-color: transparent; background: var(--surface); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
-  input[type=email]:focus, input[name=first]:focus { border-color: rgba(247,246,244,0.28); }
+  input[type=email] { border-color: transparent; background: var(--surface); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
+  input[type=email]:focus { border-color: rgba(247,246,244,0.28); }
   button { color: var(--accent-ink); }
   .chip { border: 0; background: var(--surface); }
   .chip:not(.on) { color: var(--text); }
@@ -532,7 +531,7 @@
     .how .trio .mini { width: min(240px, 60vw); }
     .how .trio figcaption { text-align: left; }
     .swipehint { font-size: 15px; }
-    form input[name=first], form input[type=email], form button { font-size: 17px; height: 54px; }
+    form input[type=email], form button { font-size: 17px; height: 54px; }
     .plan { padding: 24px; }
     footer { padding: 32px 0 56px; }
   }
@@ -556,12 +555,11 @@
         <h1>The videos<br>you save,<br><em>actually used.</em></h1>
         <p class="lead">Share a TikTok, Reel or YouTube video to Rook. It turns it into steps and lists, and brings it back when you need it.</p>
         <form id="join" novalidate>
-          <input type="text" name="first" placeholder="First name" autocomplete="given-name" autocapitalize="words" maxlength="40" required aria-label="First name">
           <input type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required aria-label="Email">
           <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit">Get early access</button>
         </form>
-        <p class="perk"><i></i>First wave gets a month of Rook Pro free.</p>
+        <p class="perk"><i></i>The first 10 get a month of Rook Pro free. The first 25 get the iPhone beta before launch.</p>
         <p class="note" id="note" role="status">For iPhone. We'll only email you about Rook.</p>
         <p class="count" id="count" hidden><b></b> people are already waiting.</p>
         <div class="share" id="share" hidden>
@@ -745,14 +743,14 @@
       <details data-q="notify"><summary>Will Rook spam me with notifications?</summary><p>No. Reminders you set go off when you asked. Rook only offers a reminder when a save has a real date, like an event or a last day, and never sets one without asking. Extras like the morning pick or a nudge when you're near a spot you saved stay off until you turn them on, and it's one a day at most.</p></details>
       <details data-q="videos"><summary>Does Rook download or repost videos?</summary><p>No. Rook never stores the video. Your saves play from the original post, with the creator credited and a link back to it.</p></details>
       <details data-q="data"><summary>What happens to my data?</summary><p>Your saves are private to you, we never sell your data, and you can delete your account and everything in it at any time. The details are in our <a href="privacy.html">privacy policy</a>.</p></details>
-      <details data-q="when"><summary>When do I get in?</summary><p>We're sending invites in waves, in the order people joined. After you join you get a link: every friend who signs up with it moves you up 25 spots. Everyone in the first wave gets their first month of Rook Pro free.</p></details>
+      <details data-q="when"><summary>When do I get in?</summary><p>We're sending invites in waves, in the order people joined. After you join you get a link: every friend who signs up with it moves you up 25 spots. The first 10 people on the list get their first month of Rook Pro free, and the first 25 get the iPhone beta before launch, through Apple's TestFlight app.</p></details>
     </section>
 
     <section class="again reveal">
       <div class="backdrop ask" aria-hidden="true"></div>
-      <h2>The first wave is small. Get in it.</h2>
-      <p class="sub">Invites go out a few hundred at a time, in the order people joined. The first wave gets their first month of Rook Pro free.</p>
-      <a class="cta" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.querySelector('#join input[name=first]').focus({preventScroll:true})},500)">Get early access</a>
+      <h2>25 beta spots. Get one.</h2>
+      <p class="sub">The first 10 on the list get a month of Rook Pro free, and the first 25 try Rook on their iPhone before launch. After that, invites go out in waves, in the order people joined.</p>
+      <a class="cta" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.querySelector('#join input[type=email]').focus({preventScroll:true})},500)">Get early access</a>
     </section>
 
     <p class="source">* The Harris Poll for Instacart, 2022, 2,086 U.S. adults.</p>
@@ -872,7 +870,7 @@
     var cta = document.querySelector(".again .cta");
     if (cta) cta.addEventListener("click", function () { track("cta"); });
     var focused = false;
-    [form.first, form.email].forEach(function (field) {
+    [form.email].forEach(function (field) {
       field.addEventListener("focus", function () { if (!focused) { focused = true; track("focus"); } });
     });
 
@@ -1042,8 +1040,6 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var email = form.email.value.trim();
-      var name = form.first.value.trim();
-      if (!name) { say("Add your first name.", "err"); track("error", "name"); form.first.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("That email doesn't look right.", "err"); track("error", "email"); return; }
       if (TURNSTILE_SITE_KEY && !botToken) { waitingForCheck = true; say("One moment…"); return; }
       button.disabled = true; say("Adding you…");
@@ -1051,7 +1047,7 @@
       fetch(ENDPOINT, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: name, email: email, ref: ref, r: invitedBy, referrer: document.referrer, sid: sid, company: form.company.value, token: botToken || undefined, tz: timeZone(), device: deviceKind() })
+        body: JSON.stringify({ email: email, ref: ref, r: invitedBy, referrer: document.referrer, sid: sid, company: form.company.value, token: botToken || undefined, tz: timeZone(), device: deviceKind() })
       }).then(function (response) {
         freshCheck();
         if (response.ok) {
@@ -1060,10 +1056,10 @@
             button.textContent = "You're in";
             track("joined", null, data.wave || undefined); flush();
             if (data.wave && data.code) {
-              say("You're on the list. We'll email you when your wave opens.", "ok");
+              say("You're on the list. If you're in the first 25, your beta invite comes by email.", "ok");
               showShare(data.wave, data.code);
             } else {
-              say("You're on the list. We'll email you when your wave opens.", "ok");
+              say("You're on the list. If you're in the first 25, your beta invite comes by email.", "ok");
             }
           });
         }
