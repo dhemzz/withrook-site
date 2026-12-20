@@ -202,7 +202,9 @@
   .getsgrid .gcards { grid-template-columns: 1fr; margin-top: 0; }
   .bdshots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; position: sticky; top: 24px; }
   .bdshots figure { margin: 0; }
-  .bdshots .panel { width: 100%; margin: 0; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .bdshots .phone { width: 100%; border-radius: 30px; padding: 6px; }
+  .bdshots .screen { border-radius: 25px; }
+  @media (max-width: 820px) { .bdshots .phone { border-radius: 24px; padding: 5px; } .bdshots .screen { border-radius: 20px; } }
   .bdshots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
   @media (max-width: 820px) { .getsgrid { grid-template-columns: 1fr; gap: 36px; } .bdshots { position: static; gap: 12px; order: -1; } }
 
@@ -411,8 +413,8 @@
           <div class="gcard"><span class="cv" style="background-image:url(img/concert.jpg)"></span><div><span class="t">Music</span><b>Fred again.. at Coachella</b><span class="g">The track, named: Delilah (pull me out of this).</span></div></div>
         </div>
         <div class="bdshots">
-          <figure><img class="panel" src="img/screens/bd-workout.jpg" width="600" height="959" loading="lazy" alt="A workout breakdown in Rook: S-Tier Upper Day, each exercise with sets, reps and the moment it appears in the video"><figcaption>A workout, set by set</figcaption></figure>
-          <figure><img class="panel" src="img/screens/bd-recipe.jpg" width="600" height="959" loading="lazy" alt="A recipe breakdown in Rook: Tandoori chicken arayes, 30 minutes, with the ingredients as a checklist"><figcaption>A recipe, broken down</figcaption></figure>
+          <figure><div class="phone"><div class="screen"><img class="shot" src="img/screens/bd-workout-full.jpg" width="660" height="1434" loading="lazy" alt="A workout breakdown in Rook: S-Tier Upper Day, each exercise with sets, reps and the moment it appears in the video"></div></div><figcaption>A workout, set by set</figcaption></figure>
+          <figure><div class="phone"><div class="screen"><img class="shot" src="img/screens/bd-recipe-full.jpg" width="660" height="1434" loading="lazy" alt="A recipe breakdown in Rook: Tandoori chicken arayes, 30 minutes, with the ingredients as a checklist"></div></div><figcaption>A recipe, broken down</figcaption></figure>
         </div>
       </div>
     </section>
@@ -440,7 +442,7 @@
 
     <section class="again">
       <div class="wash" aria-hidden="true" style="--w:url(img/glow/kettlebell.jpg);--p1:156 158 151;--p2:153 99 76;--p3:76 109 153"></div>
-      <h2>Want in <em class="b">early?</em></h2>
+      <h2>Want in early?</h2>
       <p class="sub">Invites go out in waves, in the order people joined. Every friend who joins with your link moves you up 25 spots.</p>
       <a class="cta" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.querySelector('#join input[type=email]').focus({preventScroll:true})},500)">Get early access</a>
     </section>
