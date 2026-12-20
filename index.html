@@ -465,7 +465,7 @@
           seenBy.unobserve(entry.target);
         });
       }, { threshold: 0.4 });
-      [[".reel", "reel"], [".results", "stat"], [".wrapd", "topics"], [".gets", "cards"], [".trio", "phones"], [".faq", "faq"], [".again", "final_cta"]].forEach(function (pair) {
+      [[".reel", "reel"], [".results", "stat"], [".wrapd", "topics"], [".gets", "cards"], [".trio", "phones"], [".pro", "pro"], [".faq", "faq"], [".again", "final_cta"]].forEach(function (pair) {
         var el = document.querySelector(pair[0]);
         if (el) { el.setAttribute("data-seen", pair[1]); seenBy.observe(el); }
       });
