@@ -50,6 +50,11 @@
   /* Key words: Instrument Serif italic in warm white, like Wrapped's big lines. Coral is kept for buttons, the lead count and bar. */
   /* Italic only where the italic words sit on a line of their own (Tye 12-20): the hero's last line and the 1 in 3. */
   h1 em { display: block; }
+  /* Per-layout italics: em.b = own line + italic everywhere; em.m = only on phones; em.d = only on wider screens. Elsewhere they read as plain words. */
+  em.b { display: block; }
+  em.m, em.d { font-family: inherit; font-style: normal; }
+  @media (max-width: 734px) { em.m { display: block; font-style: italic; } }
+  @media (min-width: 735px) { em.d { display: block; font-style: italic; } }
   em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--text); letter-spacing: 0; }
   h1, h2, h3 { font-weight: 300; text-wrap: balance; margin: 0; }
   /* Big lines in the reels' serif, upright, with italic key words, as in Wrapped (WrappedLine). */
@@ -323,7 +328,7 @@
       <div class="wash" data-step="1" aria-hidden="true" style="--w:url(img/glow/albums.jpg);--p1:158 152 147;--p2:153 87 57;--p3:158 152 147"></div>
       <div class="wash" data-step="2" aria-hidden="true" style="--w:url(img/glow/ask.jpg);--p1:76 115 153;--p2:152 157 158;--p3:153 76 86"></div>
             <p class="k">How it works</p>
-      <h2>What happens when you share to Rook</h2>
+      <h2>What happens when <em class="m">you share to Rook</em></h2>
             <div class="trio">
       <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(201,120,59,0.85);--g2:rgba(58,121,232,0.54)"><div class="screen"><div class="app shotapp"><img class="shot sharefit" src="img/screens/share-full.jpg" alt="The share sheet on a saved video, with Rook in the apps row" width="660" height="1327"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">1</span><h3>Share it to Rook</h3><p>Tap Share on any TikTok, Reel or YouTube video, then tap Rook. That&rsquo;s all you do.</p></figcaption></figure>
       <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(205,88,44,0.85);--g2:rgba(180,106,47,0.61)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/albums-full.jpg" alt="Rook Albums: live deals, and albums like Travel, Recipes, Restaurants and Music filled on their own" width="660" height="1434"></div></div></div><figcaption><span class="step">2</span><h3>It sorts itself</h3><p>Rook files it into albums like Recipes and Travel, and pulls out the dates, codes and addresses.</p></figcaption></figure>
@@ -356,7 +361,7 @@
     <section class="wrapd" aria-label="Rook brings your saves back">
       <div>
         <p class="k">Rook brings them back</p>
-        <h2>The right save on the right day</h2>
+        <h2>The right save <em class="d">on the right day</em></h2>
         <ul class="rows">
         <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pasta.jpg)"></i></span><div><p class="rt"><b>Lemon pasta</b><span class="lead1">Tonight</span></p><p class="rs">Saved in June. Your dinner reminder is at 5.</p><span class="bar"><i class="leadbar" style="width:100%"></i></span></div></li>
         <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/cafe.jpg)"></i><i style="background-image:url(img/tower.jpg)"></i></span><div><p class="rt"><b>Seafood towers</b><span>Thu</span></p><p class="rs">Only on Thursdays, so you hear about it that afternoon.</p><span class="bar"><i style="width:100%"></i></span></div></li>
@@ -411,7 +416,7 @@
 
     <section class="again">
       <div class="wash" aria-hidden="true" style="--w:url(img/glow/kettlebell.jpg);--p1:156 158 151;--p2:153 99 76;--p3:76 109 153"></div>
-      <h2>Want in early?</h2>
+      <h2>Want in <em class="b">early?</em></h2>
       <p class="sub">Invites go out in waves, in the order people joined. Every friend who joins with your link moves you up 25 spots.</p>
       <a class="cta" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.querySelector('#join input[type=email]').focus({preventScroll:true})},500)">Get early access</a>
     </section>
