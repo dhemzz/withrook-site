@@ -132,12 +132,12 @@
   .how .wash { opacity: 0; transition: opacity 0.6s ease; }
   .how .wash.on { opacity: 1; }
   /* Cover mosaic */
-  .mos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 8px 0 0; }
+  .mos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 8px 0 0; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
   .mos i, .stk i, .dk i, .gcard .cv { background-size: cover; background-position: center; border: 0.5px solid var(--cover-edge); }
   .mos i { aspect-ratio: 9 / 16; border-radius: 10px; }
 
   /* The stat */
-  .results { padding: var(--sec) 0 0; max-width: 720px; }
+  .results { padding: calc(var(--sec) * 0.45) 0 0; max-width: 720px; }
   .big { margin: 0; font-size: clamp(96px, 16vw, 168px); line-height: 0.9; }
   
   .bigsub { margin: 8px 0 22px; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; letter-spacing: -0.02em; color: var(--text); max-width: 26ch; }
@@ -182,7 +182,7 @@
   .gcard .g { font-size: 15px; line-height: 1.4; color: var(--muted); }
 
   /* How it works: the real app screens, each with the glow the app puts behind a post. */
-  .how { padding: 24px 0 var(--sec); }
+  .how { padding: 24px 0 calc(var(--sec) * 0.6); }
   .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
   .trio figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; min-width: 0; }
   .trio figcaption { align-self: stretch; }
@@ -292,13 +292,13 @@
       <div class="copy">
         <p class="k">Your saved posts</p>
         <h1>The videos you save, <em>actually used.</em></h1>
-        <p class="lead">Share a TikTok, Reel or YouTube video to Rook. It turns it into steps and lists, and brings it back when you need it.</p>
+        <p class="lead">Share a TikTok, Reel or YouTube video to Rook. You get the recipe, the workout or the address laid out and ready, and Rook brings it back the day you need it.</p>
         <form id="join" novalidate>
           <input type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required aria-label="Email">
           <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit">Get early access</button>
         </form>
-        <p class="perk"><svg class="star" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg><span>The first 10 get a month of Rook Pro free. The first 25 get the iPhone beta before launch.</span></p>
+        <p class="perk"><svg class="star" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg><span>The first 25 on the list get Rook on their iPhone before anyone else.</span></p>
         <p class="note" id="note" role="status">For iPhone. We'll only email you about Rook.</p>
         <p class="count" id="count" hidden><b></b> people are already waiting.</p>
         <div class="share" id="share" hidden>
@@ -345,8 +345,8 @@
     <section class="results">
       <div class="wash" aria-hidden="true" style="--w:url(img/glow/pasta.jpg);--p1:142 149 158;--p2:76 99 153;--p3:153 61 38"></div>
       <p class="big"><em>1 in 3</em></p>
-      <p class="bigsub">people who save recipes on social media say they often cook them.<sup>*</sup></p>
-      <p class="sub">The rest sit in a folder nobody opens. Rook is here to take the doom out of doomscrolling, so the recipes, places and tips you find actually get used.</p>
+      <p class="bigsub">people who save recipes on social media actually make them.<sup>*</sup></p>
+      <p class="sub">Everyone else&rsquo;s saves pile up in a folder nobody opens. Rook takes the doom out of doomscrolling: the recipe is there when you cook, the caf&eacute; when you walk past, the workout when you hit the gym.</p>
     </section>
 
     <section data-wash class="wrapd" aria-label="An example library">
@@ -389,7 +389,7 @@
       <div class="wash" aria-hidden="true" style="--w:url(img/glow/tower.jpg);--p1:158 155 154;--p2:153 101 76;--p3:158 155 154"></div>
       <p class="k">Rook Pro</p>
       <h2>Get the most out of every save</h2>
-      <p class="sub">Rook Pro breaks down everything you save, in full. Recipes come with a shopping list, workouts with every set and rep, trips with every stop mapped, and Ask can plan your week from all of it.</p>
+      <p class="sub">Pro breaks down everything you save, in full. Your recipes come with a shopping list, your workouts with every set and rep, your trips with every stop on a map, and Ask can plan your whole week from what you&rsquo;ve saved.</p>
       <div class="plans">
         <div class="plan pro2"><p class="tag">Try it free for 2 weeks</p><h3>Rook <span class="pro-word">Pro</span></h3><ul><li>Full breakdowns on everything you save</li><li>Recipe cards with a shopping list, steps and timestamps</li><li>Long videos broken down in full</li><li>60 Ask questions a month</li></ul></div>
         <div class="plan"><p class="tag">Free</p><h3>Rook</h3><ul><li>Save from TikTok, Instagram and YouTube</li><li>Your Library, albums and reminders</li><li>5 full breakdowns and 5 Ask questions a month</li></ul></div>
@@ -404,13 +404,13 @@
       <details data-q="notify"><summary>Will Rook spam me with notifications?</summary><p>No. Reminders you set go off when you asked. Rook only offers a reminder when a save has a real date, like an event or a last day, and never sets one without asking. Extras like the morning pick or a nudge when you're near a spot you saved stay off until you turn them on, and it's one a day at most.</p></details>
       <details data-q="videos"><summary>Does Rook download or repost videos?</summary><p>No. Rook never stores the video. Your saves play from the original post, with the creator credited and a link back to it.</p></details>
       <details data-q="data"><summary>What happens to my data?</summary><p>Your saves are private to you, we never sell your data, and you can delete your account and everything in it at any time. The details are in our <a href="privacy.html">privacy policy</a>.</p></details>
-      <details data-q="when"><summary>When do I get in?</summary><p>We're sending invites in waves, in the order people joined. After you join you get a link: every friend who signs up with it moves you up 25 spots. The first 10 people on the list get their first month of Rook Pro free, and the first 25 get the iPhone beta before launch, through Apple's TestFlight app.</p></details>
+      <details data-q="when"><summary>When do I get in?</summary><p>We're sending invites in waves, in the order people joined. After you join you get a link: every friend who signs up with it moves you up 25 spots. The first 25 on the list get Rook on their iPhone before launch, through Apple's TestFlight app.</p></details>
     </section>
 
     <section class="again">
       <div class="wash" aria-hidden="true" style="--w:url(img/glow/kettlebell.jpg);--p1:156 158 151;--p2:153 99 76;--p3:76 109 153"></div>
       <h2>Want to try it <em>before launch?</em></h2>
-      <p class="sub">The first 10 on the list get a month of Rook Pro free, and the first 25 try Rook on their iPhone before launch. After that, invites go out in waves, in the order people joined.</p>
+      <p class="sub">The first 25 on the list try Rook on their iPhone before anyone else. After that, invites go out in waves in the order people joined, and every friend you bring moves you up.</p>
       <a class="cta" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.querySelector('#join input[type=email]').focus({preventScroll:true})},500)">Get early access</a>
     </section>
 
@@ -685,16 +685,18 @@
     var sticky = document.getElementById("sticky");
     var form = document.getElementById("join"), again = document.querySelector(".again");
     if (sticky && form && window.IntersectionObserver) {
-      var formShowing = true, againShowing = false;
+      var formShowing = true, againShowing = false, statShowing = false;
       function update() {
         var joined = form.querySelector("button").textContent === "You're in" || form.hidden;
-        var on = !formShowing && !againShowing && !joined;
+        var on = !formShowing && !againShowing && !statShowing && !joined;
         sticky.classList.toggle("on", on);
         sticky.setAttribute("aria-hidden", on ? "false" : "true");
         sticky.tabIndex = on ? 0 : -1;
       }
       new IntersectionObserver(function (e) { formShowing = e[0].isIntersecting; update(); }).observe(form);
       if (again) new IntersectionObserver(function (e) { againShowing = e[0].isIntersecting; update(); }).observe(again);
+      var stat = document.querySelector(".results"), statShowing = false;
+      if (stat) new IntersectionObserver(function (e) { statShowing = e[0].isIntersecting; update(); }, { rootMargin: "0px 0px -18% 0px" }).observe(stat);
       sticky.addEventListener("click", function (event) {
         event.preventDefault();
         window.scrollTo({ top: 0, behavior: "smooth" });
