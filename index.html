@@ -189,6 +189,7 @@
   @media (min-width: 735px) { .planner .k { text-align: center; } }
   .panel.cardshot { width: min(380px, 100%); border: 0; border-radius: 30px; box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
   .panel { display: block; width: min(340px, 100%); height: auto; margin-top: 8px; border-radius: 24px; border: 0.5px solid var(--edge); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+  .planphone { width: min(280px, 72vw); margin-top: 8px; }
   .planner figcaption { margin-top: 22px; max-width: 30ch; text-align: center; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
 
   /* Plan decks: name over count, so three pills never run into each other on a phone. */
@@ -407,7 +408,7 @@
       </div>
       <figure class="planner">
         <p class="k">Or ask, and Rook plans it</p>
-        <img class="panel cardshot" src="img/screens/planner.jpg" width="720" height="676" loading="lazy" alt="A Rook plan card: Your plan, 4 stops on Wed Dec 9, with photos of each stop, travel times between them, Add to Calendar and Share plan">
+        <div class="phone planphone"><div class="screen"><img class="shot" src="img/screens/plan-full.jpg" width="660" height="1434" loading="lazy" alt="Rook Ask answering Plan my day: Wed Dec 9 in Roma Norte, with a plan card of 4 stops, photos of each, travel times between them, Add to Calendar and Share plan"></div></div>
         <figcaption>Ask &ldquo;plan my day&rdquo; and your saved spots become a route, with times between stops and one tap to your calendar.</figcaption>
       </figure>
     </section>
