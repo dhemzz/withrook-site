@@ -44,8 +44,10 @@
   html { scroll-behavior: smooth; }
   html, body { margin: 0; background: var(--bg); color: var(--text); overflow-x: clip; }
   body { font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.5; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; min-height: 100vh; }
-  #lava { position: fixed; z-index: 0; inset: -40px; width: calc(100% + 80px); height: calc(100lvh + 80px); pointer-events: none; filter: blur(9px); }
+  #lava { position: fixed; z-index: 0; inset: -40px; width: calc(100% + 80px); height: calc(100lvh + 80px); pointer-events: none; filter: blur(9px); opacity: 0.85; }
   @media (min-width: 700px) { #lava { filter: blur(14px); } }
+  /* Film grain like the concert reel, on the background only (type stays clean above it). Static, so it never flickers. */
+  #grain { position: fixed; z-index: 0; inset: 0; pointer-events: none; background: url(img/grain.png); background-size: 160px; opacity: 0.09; mix-blend-mode: overlay; }
   .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: 0; }
   h1, h2, h3 { font-weight: 300; text-wrap: balance; margin: 0; }
@@ -244,6 +246,7 @@
 </head>
 <body>
   <canvas id="lava" aria-hidden="true"></canvas>
+  <div id="grain" aria-hidden="true"></div>
   <div class="wrap">
     <header>
       <img src="mark.png" alt="">
