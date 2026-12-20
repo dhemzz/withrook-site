@@ -111,8 +111,8 @@
      each section, the way Wrapped does it; the phones only get a quiet shadow. */
   .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; border: 0.5px solid var(--cover-edge); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 
-  /* The post glow, made the app's way (PostCoverGlow, as Wrapped uses it): the picture blurred, desaturated and darkened
-     to the same brightness (baked into img/glow), at 0.46, strongest at the top and gone by the middle, with two or
+  /* The post glow, made the app's way (PostCoverGlow, as Wrapped uses it) but cleaner for the web (Tye 12-20: muddy):
+     the picture blurred and darkened to the same brightness with its colour kept, no grey dim (baked into img/glow), at 0.46, strongest at the top and gone by the middle, with two or
      three of its own colours as soft lights from the top left, top right and middle. */
   .wash { --R: min(100vw, 820px); position: absolute; z-index: -1; top: -140px; left: 50%; width: 100vw; height: calc(100% + 140px); transform: translateX(-50%); overflow: hidden; pointer-events: none;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, rgba(0,0,0,0.5) 32%, transparent 56%); mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, rgba(0,0,0,0.5) 32%, transparent 56%); }
@@ -303,9 +303,9 @@
     </section>
 
     <section data-wash class="how" aria-label="How Rook works">
-      <div class="wash on" data-step="0" aria-hidden="true" style="--w:url(img/glow/share.jpg);--p1:128 106 70;--p2:121 128 70;--p3:128 79 70"></div>
-      <div class="wash" data-step="1" aria-hidden="true" style="--w:url(img/glow/albums.jpg);--p1:128 83 54;--p2:128 119 54;--p3:128 54 59"></div>
-      <div class="wash" data-step="2" aria-hidden="true" style="--w:url(img/glow/ask.jpg)"></div>
+      <div class="wash on" data-step="0" aria-hidden="true" style="--w:url(img/glow/share.jpg);--p1:158 123 63;--p2:158 98 63;--p3:158 149 63"></div>
+      <div class="wash" data-step="1" aria-hidden="true" style="--w:url(img/glow/albums.jpg);--p1:158 102 63;--p2:158 76 63;--p3:158 127 63"></div>
+      <div class="wash" data-step="2" aria-hidden="true" style="--w:url(img/glow/ask.jpg);--p1:63 121 158;--p2:63 146 158;--p3:63 95 158"></div>
             <p class="k">How it works</p>
       <h2>From a save to something you use</h2>
             <div class="trio">
@@ -338,7 +338,7 @@
     </section>
 
     <section data-wash class="wrapd" aria-label="An example library">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/pho.jpg);--p1:128 108 70;--p2:120 128 70;--p3:128 80 70"></div>
+      <div class="wash" aria-hidden="true" style="--w:url(img/glow/beach.jpg);--p1:16 112 158;--p2:16 150 158;--p3:16 73 158"></div>
       <div>
         <p class="k">What 87 saves look like in Rook</p>
         <h2>Sorted the second you share them</h2>
@@ -361,7 +361,7 @@
     </section>
 
     <section data-wash class="gets" aria-label="What you get">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/cafe.jpg);--p1:128 106 70;--p2:121 128 70;--p3:128 78 70"></div>
+      <div class="wash" aria-hidden="true" style="--w:url(img/glow/sneakers.jpg);--p1:158 115 62;--p2:54 158 144;--p3:158 19 23"></div>
       <p class="k">What you get from each one</p>
       <h2>Every save, ready to use</h2>
       <div class="gcards">
