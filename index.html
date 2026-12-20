@@ -108,7 +108,7 @@
   .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; border: 0.5px solid var(--cover-edge); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 
   /* The post glow, made the app's way (PostCoverGlow, as Wrapped uses it) but cleaner for the web (Tye 12-20: muddy):
-     the picture blurred, mostly greyed and darkened to the same brightness (baked into img/glow), at 0.46, strongest at the top and gone by the middle, with two or
+     the picture blurred, mostly greyed and darkened to the same brightness (baked into img/glow), at 0.36 (Tye 12-20: slightly more subtle), strongest at the top and gone by the middle, with two or
      three soft lights taken from the photo's own grey-whites, blues, reds and light greens (amber, yellow and olive skipped, Tye 12-20; glowbake pal.py) from the top left, top right and middle. */
   .wash { --R: min(100vw, 820px); position: absolute; z-index: -1; top: -140px; left: 50%; width: 100vw; height: calc(100% + 140px); transform: translateX(-50%); overflow: hidden; pointer-events: none;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, rgba(0,0,0,0.5) 32%, transparent 56%); mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, rgba(0,0,0,0.5) 32%, transparent 56%); }
@@ -116,8 +116,8 @@
   .results .wash, .faq .wash { left: calc((100vw - min(100vw, 1080px)) / -2 - 24px); transform: none; }
   /* The first glow is strongest right at the top of the page, like the top of an app screen. */
   .hero .wash { top: -110px; height: calc(100% + 110px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 26%, transparent 52%); mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 26%, transparent 52%); }
-  .wash::before { content: ""; position: absolute; inset: 0; background: var(--w) center 30% / cover; opacity: 0.46; }
-  .wash::after { content: ""; position: absolute; inset: 0;
+  .wash::before { content: ""; position: absolute; inset: 0; background: var(--w) center 30% / cover; opacity: 0.36; }
+  .wash::after { content: ""; position: absolute; inset: 0; opacity: 0.78;
     background: radial-gradient(circle var(--R) at 10% 12%, rgb(var(--p1) / 0.4), transparent), radial-gradient(circle calc(var(--R) * 0.9) at 95% 14%, rgb(var(--p2) / 0.3), transparent), radial-gradient(circle calc(var(--R) * 0.8) at 50% 24%, rgb(var(--p3) / 0.2), transparent); }
   /* The glows move slowly, like the old lava did, but in the colours of the post on screen (Tye 12-20). */
   .wash::after { animation: glowdrift 22s ease-in-out infinite alternate; will-change: transform; }
