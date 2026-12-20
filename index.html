@@ -187,7 +187,7 @@
   .planner { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0; }
   .planner .k { align-self: stretch; }
   @media (min-width: 735px) { .planner .k { text-align: center; } }
-  .planner .phone { margin-top: 8px; }
+  .panel { display: block; width: min(340px, 100%); height: auto; margin-top: 8px; border-radius: 24px; border: 0.5px solid var(--edge); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
   .planner figcaption { margin-top: 22px; max-width: 30ch; text-align: center; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
 
   /* Plan decks: name over count, so three pills never run into each other on a phone. */
@@ -196,6 +196,15 @@
 
   /* What you get */
   .gets { padding: var(--sec) 0 0; }
+  /* What you get: short cards beside real breakdown screens from the app. */
+  .getsgrid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; margin-top: 34px; }
+  .getsgrid .gcards { grid-template-columns: 1fr; margin-top: 0; }
+  .bdshots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; position: sticky; top: 24px; }
+  .bdshots figure { margin: 0; }
+  .bdshots .panel { width: 100%; margin: 0; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .bdshots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); text-align: center; }
+  @media (max-width: 820px) { .getsgrid { grid-template-columns: 1fr; gap: 36px; } .bdshots { position: static; gap: 12px; order: -1; } }
+
   .gcards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 30px; }
   .gcard { display: flex; gap: 16px; align-items: center; padding: 12px; border-radius: 22px; background: var(--glass); border: 0.5px solid var(--edge); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
   .gcard .cv { flex: none; width: 76px; aspect-ratio: 9 / 16; border-radius: 10px; }
@@ -382,7 +391,7 @@
       </div>
       <figure class="planner">
         <p class="k">Or ask, and Rook plans it</p>
-        <div class="phone"><div class="screen"><img class="shot" src="img/screens/plan-full.jpg" width="660" height="1434" loading="lazy" alt="Rook Ask, Plan my day: four stops from saved posts in Roma Norte, with travel times, Add to Calendar and Share plan"></div></div>
+        <img class="panel" src="img/screens/planner.jpg" width="720" height="1535" loading="lazy" alt="Rook Ask, Plan my day: a day in Roma Norte from saved posts, then a plan card with 4 stops, travel times, Add to Calendar and Share plan">
         <figcaption>&ldquo;Plan my day&rdquo; turns your saved spots into a route, with times between stops and one tap to your calendar.</figcaption>
       </figure>
     </section>
@@ -391,13 +400,19 @@
       <div class="wash" aria-hidden="true" style="--w:url(img/glow/sneakers.jpg);--p1:153 44 38;--p2:54 153 144;--p3:99 153 118"></div>
       <p class="k">What Rook pulls from each save</p>
       <h2>Every save, ready to use</h2>
-      <div class="gcards">
-        <div class="gcard"><span class="cv" style="background-image:url(img/pho.jpg)"></span><div><span class="t">Recipe</span><b>Weeknight beef pho</b><span class="g">11 ingredients, 6 steps, and a shopping list you can tick off.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/kettlebell.jpg)"></span><div><span class="t">Workout</span><b>Kettlebell full body, 20 min</b><span class="g">5 moves, 3 rounds, and the reps for each one.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/cafe.jpg)"></span><div><span class="t">Place</span><b>Panader&iacute;a Rosetta, Roma Norte</b><span class="g">The address, the guava roll everyone orders, and a nudge when you&rsquo;re close.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/tower.jpg)"></span><div><span class="t">Event</span><b>Seafood tower Thursdays</b><span class="g">Thursdays from 5 to 8, with a reminder that afternoon.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/space.jpg)"></span><div><span class="t">Show</span><b>Severance, season 2</b><span class="g">Streaming on Apple TV, and a heads-up when season 3 drops.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/concert.jpg)"></span><div><span class="t">Music</span><b>Fred again.. at Coachella</b><span class="g">The track from the clip, named: Delilah (pull me out of this).</span></div></div>
+      <div class="getsgrid">
+        <div class="gcards">
+          <div class="gcard"><span class="cv" style="background-image:url(img/pho.jpg)"></span><div><span class="t">Recipe</span><b>Weeknight beef pho</b><span class="g">Ingredients, steps and a shopping list.</span></div></div>
+          <div class="gcard"><span class="cv" style="background-image:url(img/kettlebell.jpg)"></span><div><span class="t">Workout</span><b>Kettlebell full body, 20 min</b><span class="g">Every move, with sets and reps.</span></div></div>
+          <div class="gcard"><span class="cv" style="background-image:url(img/cafe.jpg)"></span><div><span class="t">Place</span><b>Panader&iacute;a Rosetta, Roma Norte</b><span class="g">The address and what to order.</span></div></div>
+          <div class="gcard"><span class="cv" style="background-image:url(img/tower.jpg)"></span><div><span class="t">Event</span><b>Seafood tower Thursdays</b><span class="g">Thursdays 5 to 8, reminder included.</span></div></div>
+          <div class="gcard"><span class="cv" style="background-image:url(img/space.jpg)"></span><div><span class="t">Show</span><b>Severance, season 2</b><span class="g">Where to stream it, and when season 3 lands.</span></div></div>
+          <div class="gcard"><span class="cv" style="background-image:url(img/concert.jpg)"></span><div><span class="t">Music</span><b>Fred again.. at Coachella</b><span class="g">The track, named: Delilah (pull me out of this).</span></div></div>
+        </div>
+        <div class="bdshots">
+          <figure><img class="panel" src="img/screens/bd-recipe.jpg" width="600" height="959" loading="lazy" alt="A recipe breakdown in Rook: Tandoori chicken arayes, 30 minutes, with the ingredients as a checklist"><figcaption>A recipe, broken down</figcaption></figure>
+          <figure><img class="panel" src="img/screens/bd-workout.jpg" width="600" height="959" loading="lazy" alt="A workout breakdown in Rook: S-Tier Upper Day, each exercise with sets, reps and the moment it appears in the video"><figcaption>A workout, set by set</figcaption></figure>
+        </div>
       </div>
     </section>
 
