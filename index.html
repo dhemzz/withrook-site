@@ -113,9 +113,8 @@
      the picture blurred, mostly greyed and darkened to the same brightness (baked into img/glow), at 0.36 (Tye 12-20: slightly more subtle), strongest at the top and gone by the middle, with two or
      three soft lights taken from the photo's own grey-whites, blues, reds and light greens (amber, yellow and olive skipped, Tye 12-20; glowbake pal.py) from the top left, top right and middle. */
   .wash { --R: min(100vw, 820px); position: absolute; z-index: -1; top: -140px; left: 50%; width: 100vw; height: calc(100% + 140px); transform: translateX(-50%); overflow: hidden; pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, rgba(0,0,0,0.5) 32%, transparent 56%); mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, rgba(0,0,0,0.5) 32%, transparent 56%); }
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, rgba(0,0,0,0.5) 38%, transparent 60%); mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, rgba(0,0,0,0.5) 38%, transparent 60%); }
   /* Sections narrower than the page sit on its left edge: line their glow up with the window again. */
-  .results .wash, .faq .wash { left: calc((100vw - min(100vw, 1080px)) / -2 - 24px); transform: none; }
   /* The first glow is strongest right at the top of the page, like the top of an app screen. */
   .hero .wash { top: -110px; height: calc(100% + 110px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 26%, transparent 52%); mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 26%, transparent 52%); }
   .wash::before { content: ""; position: absolute; inset: -4% -6%; background: var(--w) center 30% / cover; opacity: 0.36; }
@@ -134,13 +133,14 @@
   /* Cover mosaic */
   .mos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 8px 0 0; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
   .mos i, .stk i, .dk i, .gcard .cv { background-size: cover; background-position: center; border: 0.5px solid var(--cover-edge); }
-  .mos i { aspect-ratio: 9 / 16; border-radius: 10px; }
+  .mos i { aspect-ratio: 9 / 16; border-radius: 10px; filter: brightness(0.72) saturate(0.85); }
 
   /* The stat */
   .results { padding: calc(var(--sec) * 0.45) 0 0; max-width: 720px; }
   .big { margin: 0; font-size: clamp(96px, 16vw, 168px); line-height: 0.9; }
   
   .bigsub { margin: 8px 0 22px; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; letter-spacing: -0.02em; color: var(--text); max-width: 26ch; }
+  .results .sub { font-size: 17px; line-height: 1.55; max-width: 38ch; }
   .bigsub sup { font-size: 0.5em; color: var(--faint); }
 
   /* Wrapped: topic bars and album decks */
@@ -325,8 +325,7 @@
       <p class="swipehint" aria-hidden="true">Swipe for the next step</p>
     </section>
 
-    <section data-wash class="mos" aria-hidden="true">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/garden.jpg);--p1:75 107 153;--p2:149 158 154;--p3:99 153 104"></div>
+    <section class="mos" aria-hidden="true">
         <i style="background-image:url(img/pasta.jpg)"></i>
         <i style="background-image:url(img/cafe.jpg)"></i>
         <i style="background-image:url(img/sneakers.jpg)"></i>
@@ -342,14 +341,12 @@
     </section>
 
     <section class="results">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/pasta.jpg);--p1:142 149 158;--p2:76 99 153;--p3:153 61 38"></div>
       <p class="big"><em>1 in 3</em></p>
       <p class="bigsub">people who save recipes on social media actually make them.<sup>*</sup></p>
       <p class="sub">Everyone else&rsquo;s saves pile up in a folder nobody opens. Rook takes the doom out of doomscrolling: the recipe is there when you cook, the caf&eacute; when you walk past, the workout when you hit the gym.</p>
     </section>
 
-    <section data-wash class="wrapd" aria-label="An example library">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/beach.jpg);--p1:38 115 153;--p2:158 143 145;--p3:153 102 76"></div>
+    <section class="wrapd" aria-label="An example library">
       <div>
         <p class="k">What 87 saves look like in Rook</p>
         <h2>Sorted the second you share them</h2>
@@ -386,7 +383,6 @@
 
 
     <section class="pro" id="pro" aria-label="Rook Pro">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/tower.jpg);--p1:158 155 154;--p2:153 101 76;--p3:158 155 154"></div>
       <p class="k">Rook Pro</p>
       <h2>Get the most out of every save</h2>
       <p class="sub">Pro breaks down everything you save, in full. Your recipes come with a shopping list, your workouts with every set and rep, your trips with every stop on a map, and Ask can plan your whole week from what you&rsquo;ve saved.</p>
@@ -397,7 +393,6 @@
     </section>
 
     <section class="faq reveal" id="faq" aria-label="Questions">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/home.jpg);--p1:158 151 144;--p2:76 114 153;--p3:158 151 144"></div>
       <p class="k">Questions</p>
       <h2>Good to know</h2>
       <details data-q="free"><summary>Is Rook free?</summary><p>Yes. Saving, your library, albums and playing your saves are free for good. Free also includes 5 full breakdowns and 5 Ask questions a month, and every other save still gets a quick summary so you can find it later.</p><p>Rook Pro is where Rook really opens up. Every save gets the full breakdown: recipe cards with a shopping list, workouts with sets and reps, every stop on a trip mapped, and long videos broken down in full, plus 60 Ask questions a month. Try it free for 2 weeks. Fair use applies.</p></details>
