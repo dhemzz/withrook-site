@@ -105,6 +105,8 @@
   .reel { margin: 0; justify-self: center; position: relative; width: min(330px, 100%); }
   /* No coloured blobs behind the phones or the reel (Tye 12-20: too intense). Colour comes from the soft top glow of
      each section, the way Wrapped does it; the phones only get a quiet shadow. */
+  .reel .phone { width: 100%; }
+  .reel .screen { aspect-ratio: 660 / 1434; }
   .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; border: 0.5px solid var(--cover-edge); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 
   /* The post glow, made the app's way (PostCoverGlow, as Wrapped uses it) but cleaner for the web (Tye 12-20: muddy):
@@ -116,8 +118,8 @@
   .results .wash, .faq .wash { left: calc((100vw - min(100vw, 1080px)) / -2 - 24px); transform: none; }
   /* The first glow is strongest right at the top of the page, like the top of an app screen. */
   .hero .wash { top: -110px; height: calc(100% + 110px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 26%, transparent 52%); mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 26%, transparent 52%); }
-  .wash::before { content: ""; position: absolute; inset: 0; background: var(--w) center 30% / cover; opacity: 0.36; }
-  .wash::after { content: ""; position: absolute; inset: 0; opacity: 0.78;
+  .wash::before { content: ""; position: absolute; inset: -4% -6%; background: var(--w) center 30% / cover; opacity: 0.36; }
+  .wash::after { content: ""; position: absolute; inset: 0 -14%; opacity: 0.78;
     background: radial-gradient(circle var(--R) at 10% 12%, rgb(var(--p1) / 0.4), transparent), radial-gradient(circle calc(var(--R) * 0.9) at 95% 14%, rgb(var(--p2) / 0.3), transparent), radial-gradient(circle calc(var(--R) * 0.8) at 50% 24%, rgb(var(--p3) / 0.2), transparent); }
   /* The glows move slowly, like the old lava did, but in the colours of the post on screen (Tye 12-20). */
   .wash::after { animation: glowdrift 22s ease-in-out infinite alternate; will-change: transform; }
@@ -286,7 +288,7 @@
     </header>
 
     <section class="hero">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/concert.jpg);--p1:76 115 153;--p2:170 72 58;--p3:152 157 158"></div>
+      <div class="wash" aria-hidden="true" style="--w:url(img/glow/library.jpg);--p1:75 119 153;--p2:170 72 58;--p3:155 158 155"></div>
       <div class="copy">
         <p class="k">Your saved posts</p>
         <h1>The videos you save, <em>actually used.</em></h1>
@@ -306,7 +308,7 @@
         </div>
       </div>
       <figure class="reel">
-        <video src="img/reel/saves.mp4" poster="img/reel/saves.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Rook reel: where good plans go to die, and how Rook brings them back"></video>
+        <div class="phone"><div class="screen"><img class="shot" src="img/screens/library.jpg" width="660" height="1434" alt="Rook Library: your saves from TikTok, Instagram and YouTube in one place, with covers, creators and filters"></div></div>
       </figure>
     </section>
 
