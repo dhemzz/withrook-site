@@ -18,269 +18,531 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&display=swap">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  /* 2026-12 look: glows taken from the posts and screens on each section (no lava, Tye 12-20), Inter Light with Instrument Serif italic for the words that matter,
-     and the Wrapped pieces from the Instagram import (tall covers with a thin white edge, coral-led bars, splayed
-     album decks, glass callouts). Colours match the app: warm near-black, warm white, one coral. */
   :root {
-    --bg: #060505;
-    --text: #F4EFEA;
-    --muted: rgba(244,239,234,0.72);
-    --faint: rgba(244,239,234,0.5);
-    --dim: rgba(247,246,244,0.42);
-    --accent: #FF6A5C;
-    --ink: #1A0E0A;
-    --glass: rgba(255,255,255,0.06);
-    --edge: rgba(255,255,255,0.14);
-    --cover-edge: rgba(255,255,255,0.32);
-    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-    --sec: clamp(96px, 12vw, 150px);
+    /* Same colours as the app's Colors.swift (2026-11): warm near-black stage, warm white, coral #FF5F58. */
+    --bg: #0A0908;
+    --raised: #0E0D0C;
+    --surface: rgba(247,246,244,0.08);
+    --stroke: rgba(255,255,255,0.08);
+    --text: #F7F6F4;
+    --muted: rgba(247,246,244,0.6);
+    --faint: rgba(247,246,244,0.36);
+    --accent: #FF5F58;
+    --accent-icon: #FF726C;
+    --accent-ink: #F7F6F4;
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Tight", "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   html, body { margin: 0; background: var(--bg); color: var(--text); overflow-x: clip; }
-  body { font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.5; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; min-height: 100vh; }
-  /* Film grain like the concert reel, on the background only (type stays clean above it). Static, so it never flickers. */
-  #grain { position: fixed; z-index: 0; inset: 0; pointer-events: none; background: url(img/grain.png); background-size: 160px; opacity: 0.09; mix-blend-mode: overlay; }
-  .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  /* Key words: Instrument Serif italic in warm white, like Wrapped's big lines. Coral is kept for buttons, the lead count and bar. */
-  em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--text); letter-spacing: 0; }
-  h1, h2, h3 { font-weight: 300; text-wrap: balance; margin: 0; }
-  /* Big lines in the reels' serif, upright, with italic key words, as in Wrapped (WrappedLine). */
-  h1, h2 { font-family: var(--serif); font-weight: 400; color: #FFFBF7; }
-  h1 { font-size: clamp(50px, 7vw, 86px); line-height: 1.02; letter-spacing: 0.005em; margin: 0 0 20px; }
-  
-  h2 { font-size: clamp(40px, 5.4vw, 62px); line-height: 1.06; letter-spacing: 0.01em; margin: 0 0 16px; }
-  .k { margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244,239,234,0.66); }
-  .sub, .lead { color: var(--muted); text-wrap: pretty; }
-  .lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.45; margin: 0 0 30px; max-width: 34ch; }
-  .sub { font-size: 19px; line-height: 1.45; margin: 0; max-width: 46ch; }
-  section { position: relative; }
-  /* Spotify keeps type on calm ground. Here every heading, stat and coral keyword gets a soft dark halo, so it
-     stays readable over the post glows. */
-  h1, h2, h3, .k, .lead, .sub, .big, .bigsub, .rt, .rows, .trio figcaption, .faq summary, .source { text-shadow: 0 0 2px rgba(6,5,5,0.7), 0 0 22px rgba(6,5,5,0.95), 0 0 48px rgba(6,5,5,0.8); }
-
-  header { display: flex; align-items: center; gap: 10px; padding: 22px 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    background: #060505;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 22px 0; }
   header img { width: 34px; height: 34px; border-radius: 9px; }
-  header span { font-weight: 600; font-size: 19px; letter-spacing: -0.01em; }
-
-  /* Sign-up */
-  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; padding: 48px 0 64px; }
-  form { display: flex; flex-direction: column; gap: 10px; max-width: 440px; }
+  header span { font-weight: 650; font-size: 19px; letter-spacing: -0.01em; }
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 56px 0 72px; }
+  h1 { font-family: var(--display); font-size: clamp(40px, 5.6vw, 64px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 18px; font-weight: 650; text-wrap: balance; }
+  h2, .trio h3 { font-family: var(--display); font-weight: 650; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: clamp(17px, 2vw, 20px); line-height: 1.5; color: var(--muted); margin: 0 0 30px; max-width: 34ch; }
+  form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 460px; }
+  form input[type=email] { flex: 1 1 100%; }
+  form button { flex: 1 1 100%; }
   input[type=email] {
-    min-width: 0; height: 56px; padding: 0 22px; border-radius: 28px; border: 0.5px solid var(--edge); background: rgba(10,9,8,0.55);
-    color: var(--text); font: inherit; font-size: 17px; font-weight: 400; outline: none;
+    min-width: 0; height: 52px; padding: 0 18px; border-radius: 26px;
+    border: 1px solid var(--stroke); background: var(--surface); color: var(--text);
+    font: inherit; font-size: 16px; outline: none;
     -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   }
   input[type=email]::placeholder { color: var(--faint); }
-  input[type=email]:focus { border-color: rgba(255,106,92,0.7); }
-  button, .cta {
-    height: 56px; padding: 0 26px; border: 0; border-radius: 28px; cursor: pointer; background: var(--accent); color: var(--ink);
-    font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+  input[type=email]:focus { border-color: rgba(255,95,88,0.7); }
+  button {
+    height: 52px; padding: 0 22px; border: 0; border-radius: 26px; cursor: pointer;
+    background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 16px; font-weight: 650; white-space: nowrap;
   }
   button:disabled { opacity: 0.6; cursor: default; }
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  #join .check:empty { display: none; }
-  .perk, .callout { display: flex; gap: 12px; align-items: center; max-width: 440px; margin: 14px 0 0; padding: 14px 16px; border-radius: 18px;
-    background: var(--glass); border: 0.5px solid var(--edge); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-    font-size: 15px; line-height: 1.4; color: #D9D0C8; font-weight: 400; }
-  .star { flex: none; color: var(--accent); }
-  .note { margin: 12px 0 0 6px; font-size: 14px; color: var(--faint); min-height: 18px; }
+  .note { margin: 12px 0 0 6px; font-size: 13px; color: var(--faint); min-height: 18px; }
   .note.ok { color: var(--text); }
   .note.err { color: #FF8F8A; }
-  .count { margin: 8px 0 0 6px; font-size: 14px; color: var(--muted); }
-  .count b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .share { margin: 14px 0 0; padding: 16px; border-radius: 20px; background: var(--glass); border: 0.5px solid var(--edge); max-width: 440px; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-  .share .spot { margin: 0 0 4px; font-weight: 500; font-size: 24px; line-height: 1.1; color: var(--text); }
-  .share p { margin: 0 0 12px; color: var(--muted); font-size: 15px; line-height: 1.5; }
-  .share .row { display: flex; gap: 8px; }
-  .share code { flex: 1; min-width: 0; display: flex; align-items: center; padding: 0 14px; height: 44px; border-radius: 22px; background: rgba(0,0,0,0.35); border: 0.5px solid var(--edge); font: 500 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); overflow: hidden; white-space: nowrap; }
-  .share button { flex: none; height: 44px; padding: 0 18px; border-radius: 22px; font-size: 15px; }
+  #join .check:empty { display: none; }
+  .stage { display: flex; justify-content: center; position: relative; }
+  .hero { position: relative; z-index: 0; }
+  .count { margin: 10px 0 0 6px; font-size: 13px; color: var(--muted); }
+  .count b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .demo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { animation: none; }
+      @keyframes rise { from { opacity: 0.35; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    }
+  }
+  .phone {
+    width: min(300px, 78vw); aspect-ratio: 9 / 19.5; border-radius: 44px; padding: 10px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+    border: 1px solid var(--stroke); box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 80px rgba(255,95,88,0.10);
+  }
+  .screen { width: 100%; height: 100%; border-radius: 35px; overflow: hidden; background: #000; display: grid; place-items: center; }
+  .screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .screen img { width: 58%; border-radius: 22%; }
+  /* Own layer and stacking context: rounded clips around scaled content can paint black in some GPU paths. */
+  .screen { position: relative; isolation: isolate; transform: translateZ(0); -webkit-mask-image: -webkit-radial-gradient(white, black); }
+  .app { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #0E0D0C, #0A0908 45%); }
+  .app[hidden] { display: none; }
+  .ui { width: 390px; height: 844px; transform-origin: top left; overflow-y: auto; scrollbar-width: none; padding: 56px 18px 40px; color: #fff; text-align: left; }
+  .ui::-webkit-scrollbar { display: none; }
+  .video { position: relative; width: 210px; height: 360px; margin: 0 auto; border-radius: 22px; }
+  .vbtns { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; }
+  .vbtns span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: rgba(255,255,255,0.2); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .seek { position: absolute; left: 12px; bottom: 16px; font-size: 13px; font-weight: 650; padding: 5px 10px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); }
+  .bar { width: 210px; height: 3px; margin: 14px auto 22px; border-radius: 2px; background: rgba(255,255,255,0.18); }
+  .bar i { display: block; width: 6%; height: 100%; border-radius: 2px; background: #fff; }
+  .who { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+  .av { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.4); display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+  .ttl { margin: 8px 0 6px; font-size: 21px; font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; }
+  .meta { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.55); font-size: 15px; }
+  .cat { color: #fff; font-weight: 600; padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); font-size: 14px; }
+  .dotsep { opacity: 0.6; margin: 0 2px; }
+  .acts { display: flex; gap: 8px; margin: 22px 0 18px; align-items: center; }
+  .acts span { flex: none; white-space: nowrap; height: 44px; border-radius: 22px; display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+  .open { padding: 0 18px; background: var(--accent); color: #fff; }
+  .rem { padding: 0 15px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.12); }
+  .circ { width: 44px; flex: none; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.12); font-size: 13px !important; }
+  .addnote { margin: 0 0 18px; color: rgba(255,255,255,0.55); font-size: 15px; }
+  .ui .tabs { display: flex; padding: 4px; border-radius: 24px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); margin-bottom: 20px; }
+  .ui .tab { flex: 1; height: 38px; padding: 0; border-radius: 19px; background: transparent; color: rgba(255,255,255,0.55); font-size: 15px; font-weight: 600; }
+  .ui .tab.on { background: rgba(255,255,255,0.16); color: #fff; }
+  .ui .pane { min-height: 0; }
+  .pane[hidden] { display: none; }
+  .stat { margin: 0 0 14px; font-size: 15px; }
+  .gist { margin: 0 0 18px; font-size: 15.5px; line-height: 1.5; color: rgba(255,255,255,0.85); }
+  .point { margin: 0 0 18px; font-size: 18px; font-weight: 650; line-height: 1.35; }
+  .point span { display: block; font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 600; margin-bottom: 6px; }
+  .facts { display: grid; grid-template-columns: 40% 1fr; gap: 8px 12px; margin: 0 0 18px; font-size: 15px; line-height: 1.35; }
+  .facts dt { color: rgba(255,255,255,0.55); }
+  .facts dd { margin: 0; }
+  .bul { margin: 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,0.75); display: grid; gap: 10px; }
+  .bul li::marker { color: rgba(255,255,255,0.45); }
+  .sub2 { margin: -6px 0 14px; font-size: 14.5px; color: rgba(255,255,255,0.55); line-height: 1.4; }
+  .eqlabel { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); }
+  .eq { margin: 0; font-size: 16px; color: rgba(255,255,255,0.7); }
+  .nsteps small { display: block; margin-top: 4px; font-size: 13.5px; color: rgba(255,255,255,0.55); }
+  .secs { list-style: none; margin: 0; padding: 0; }
+  .secs li { padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer; border-radius: 12px; }
+  .secs .hd { display: flex; gap: 10px; align-items: flex-start; }
+  .secs h4 { flex: 1; margin: 0 0 4px; font-size: 15.5px; font-weight: 650; line-height: 1.3; }
+  .secs p { margin: 0 0 3px; font-size: 14px; line-height: 1.4; color: rgba(255,255,255,0.55); }
+  .secs .ts { color: rgba(255,255,255,0.55); font-size: 13px; white-space: nowrap; padding-top: 2px; }
+  .secs li.now { background: rgba(255,95,88,0.12); }
+  .secs li.now .ts { color: var(--accent); font-weight: 650; }
+  .glabel { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); }
+  .group { list-style: none; margin: 0 0 18px; padding: 0 0 0 14px; border-radius: 20px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); }
+  .group li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 15px; cursor: pointer; user-select: none; }
+  .group li:last-child { border-bottom: 0; }
+  .group i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.6px solid rgba(255,255,255,0.55); }
+  .group span { flex: 1; }
+  .group em { font-style: normal; color: rgba(255,255,255,0.55); font-size: 14px; }
+  .group.plain li { cursor: default; }
+  .group li.done i { background: var(--accent); border-color: var(--accent); }
+  .group li.done span { color: rgba(255,255,255,0.45); text-decoration: line-through; }
+  .nsteps { list-style: none; margin: 0; padding: 0; }
+  .nsteps li { display: flex; gap: 12px; padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer; border-radius: 12px; }
+  .nsteps li > b { color: rgba(255,255,255,0.5); font-weight: 500; font-size: 15px; width: 12px; }
+  .nsteps li > div { flex: 1; }
+  .nsteps p { margin: 0; font-size: 15.5px; line-height: 1.4; }
+  .nsteps .ts { color: rgba(255,255,255,0.55); font-size: 13px; white-space: nowrap; padding-top: 2px; }
+  .nsteps li.now { background: rgba(255,95,88,0.12); }
+  .nsteps li.now .ts { color: var(--accent); font-weight: 650; }
+  .chiprow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .chipx { font-size: 12.5px; padding: 5px 10px; border-radius: 13px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+  .stage > div { display: flex; flex-direction: column; align-items: center; }
+  .chips { display: flex; justify-content: center; gap: 6px; margin: 0 0 16px; flex-wrap: wrap; }
+  @media (max-width: 480px) { .chips { gap: 4px; max-width: calc(100vw - 24px); } .chips .chip { padding: 0 9px; font-size: 12.5px; } }
+  .chip { width: auto; height: 32px; padding: 0 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--stroke); color: var(--muted); font-size: 13px; font-weight: 600; }
+  .chip.on { background: rgba(255,255,255,0.14); color: var(--text); border-color: rgba(255,255,255,0.22); }
 
-  /* The reel, playing muted in a 9:16 frame with a coral glow behind it, like a post in the app. */
-  .reel { margin: 0; justify-self: center; position: relative; width: min(330px, 100%); }
-  /* No coloured blobs behind the phones or the reel (Tye 12-20: too intense). Colour comes from the soft top glow of
-     each section, the way Wrapped does it; the phones only get a quiet shadow. */
-  .reel .phone { width: 100%; }
-  .reel .screen { aspect-ratio: 660 / 1434; }
-  .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; border: 0.5px solid var(--cover-edge); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
-
-  /* The post glow, made the app's way (PostCoverGlow, as Wrapped uses it) but cleaner for the web (Tye 12-20: muddy):
-     the picture blurred, mostly greyed and darkened to the same brightness (baked into img/glow), at 0.36 (Tye 12-20: slightly more subtle), strongest at the top and gone by the middle, with two or
-     three soft lights taken from the photo's own grey-whites, blues, reds and light greens (amber, yellow and olive skipped, Tye 12-20; glowbake pal.py) from the top left, top right and middle. */
-  .wash { --R: min(100vw, 820px); position: absolute; z-index: -1; top: -140px; left: 50%; width: 100vw; height: calc(100% + 140px); transform: translateX(-50%); overflow: hidden; pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, rgba(0,0,0,0.5) 32%, transparent 56%); mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, rgba(0,0,0,0.5) 32%, transparent 56%); }
-  /* Sections narrower than the page sit on its left edge: line their glow up with the window again. */
-  .results .wash, .faq .wash { left: calc((100vw - min(100vw, 1080px)) / -2 - 24px); transform: none; }
-  /* The first glow is strongest right at the top of the page, like the top of an app screen. */
-  .hero .wash { top: -110px; height: calc(100% + 110px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 26%, transparent 52%); mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 26%, transparent 52%); }
-  .wash::before { content: ""; position: absolute; inset: -4% -6%; background: var(--w) center 30% / cover; opacity: 0.36; }
-  .wash::after { content: ""; position: absolute; inset: 0 -14%; opacity: 0.78;
-    background: radial-gradient(circle var(--R) at 10% 12%, rgb(var(--p1) / 0.4), transparent), radial-gradient(circle calc(var(--R) * 0.9) at 95% 14%, rgb(var(--p2) / 0.3), transparent), radial-gradient(circle calc(var(--R) * 0.8) at 50% 24%, rgb(var(--p3) / 0.2), transparent); }
-  /* The glows move slowly, like the old lava did, but in the colours of the post on screen (Tye 12-20). */
-  .wash::after { animation: glowdrift 22s ease-in-out infinite alternate; will-change: transform; }
-  .wash::before { animation: glowbreathe 30s ease-in-out infinite alternate; }
-  .wash:nth-of-type(2n)::after { animation-duration: 27s; animation-direction: alternate-reverse; }
-  @keyframes glowdrift { 0% { transform: translate3d(-8%, 0, 0) scale(1); } 50% { transform: translate3d(4%, 4%, 0) scale(1.12); } 100% { transform: translate3d(9%, -2%, 0) scale(1.04); } }
-  @keyframes glowbreathe { 0% { transform: scale(1.04) translate3d(1.5%, 0, 0); } 100% { transform: scale(1.14) translate3d(-2%, 1.5%, 0); } }
-  @media (prefers-reduced-motion: reduce) { .wash::after, .wash::before { animation: none; } }
-  /* How it works: the glow follows the phone you've swiped to, like the app's carousel glow. */
-  .how .wash { opacity: 0; transition: opacity 0.6s ease; }
-  .how .wash.on { opacity: 1; }
-  /* Cover mosaic */
-  .mos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 8px 0 0; }
-  .mos i, .stk i, .dk i, .gcard .cv { background-size: cover; background-position: center; border: 0.5px solid var(--cover-edge); }
-  .mos i { aspect-ratio: 9 / 16; border-radius: 10px; }
-
-  /* The stat */
-  .results { padding: var(--sec) 0 0; max-width: 720px; }
-  .big { margin: 0; font-size: clamp(96px, 16vw, 168px); line-height: 0.9; }
-  
-  .bigsub { margin: 8px 0 22px; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; letter-spacing: -0.02em; color: var(--text); max-width: 26ch; }
-  .bigsub sup { font-size: 0.5em; color: var(--faint); }
-
-  /* Wrapped: topic bars and album decks */
-  .wrapd { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: start; padding: var(--sec) 0 0; }
-  .rows { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 26px; max-width: 480px; }
-  .rows li { display: flex; gap: 14px; align-items: center; }
-  .rows li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
-  .stk { position: relative; width: 30px; height: 53px; flex: none; }
-  .stk i { position: absolute; inset: 0; border-radius: 6px; }
-  .stk i:first-child { transform: rotate(-7deg) translateX(-4px); transform-origin: bottom; filter: brightness(0.6); }
-  .rt { margin: 0; display: flex; justify-content: space-between; align-items: baseline; }
-  .rt b { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1; }
-  .rt span { font-family: var(--serif); font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--muted); }
-  .rt span.lead1 { font-style: italic; color: var(--accent); }
-  .bar { display: block; height: 3px; border-radius: 2px; background: rgba(244,239,234,0.08); }
-  .bar i.leadbar { background: linear-gradient(90deg, #FF4A3A, #FF7A4C, #FFB07A); box-shadow: 0 0 6px rgba(255,90,60,0.7); }
-  .bar i { display: block; height: 100%; border-radius: 3px; }
-  .rs { font-size: 14px; color: var(--faint); }
-  .albums { padding-top: 6px; }
-  .decks { display: flex; justify-content: center; gap: 26px; padding: 18px 0 34px; }
-  .dk { position: relative; width: 92px; height: 164px; }
-  .dk i { position: absolute; inset: 0; border-radius: 12px; }
-  .dk i:nth-child(1) { transform: rotate(-5deg) translateX(-6px); transform-origin: bottom; filter: brightness(0.5); }
-  .dk i:nth-child(2) { transform: rotate(4deg) translateX(6px); transform-origin: bottom; filter: brightness(0.65); }
-  .dk i:nth-child(3) { transform: scale(1.03); transform-origin: bottom; box-shadow: 0 8px 18px rgba(0,0,0,0.55); }
-  .pill { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; white-space: nowrap; padding: 6px 12px; border-radius: 999px;
-    background: rgba(40,36,33,0.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 0.5px solid rgba(255,255,255,0.22); }
-  .pill b { font-size: 13px; font-weight: 600; } .pill span { font-size: 12px; color: var(--muted); }
-  .callout { margin-top: 18px; }
-
-  /* What you get */
-  .gets { padding: var(--sec) 0 0; }
-  .gcards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 30px; }
-  .gcard { display: flex; gap: 16px; align-items: center; padding: 12px; border-radius: 22px; background: var(--glass); border: 0.5px solid var(--edge); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-  .gcard .cv { flex: none; width: 76px; aspect-ratio: 9 / 16; border-radius: 10px; }
-  .gcard div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .gcard .t { font-size: 11.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
-  .gcard b { font-size: 18px; font-weight: 500; line-height: 1.3; }
-  .gcard .g { font-size: 15px; line-height: 1.4; color: var(--muted); }
-
-  /* How it works: the real app screens, each with the glow the app puts behind a post. */
-  .how { padding: 24px 0 var(--sec); }
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
-  .trio figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; min-width: 0; }
+  /* What you can tap in the demo: the pills, the tabs, ingredient rows, steps and Remind me. */
+  .chip, .ui .tab, .group:not(.plain) li, .nsteps li, .secs li, .app[data-example] .rem { -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; transition: transform 0.12s, background-color 0.2s; }
+  .chip:active, .ui .tab:active, .app[data-example] .rem:active { transform: scale(0.95); }
+  .group:not(.plain) li:active, .nsteps li:active, .secs li:active { background-color: rgba(255,255,255,0.06); }
+  .chip:not(.on) { color: var(--text); }
+  .chip.on { background: rgba(255,95,88,0.18); color: var(--text); border-color: var(--accent); }
+  .app[data-example] .rem { border-color: rgba(255,95,88,0.55); }
+  .app[data-example] .rem.set { background: rgba(255,95,88,0.22); color: #fff; }
+  .ui .tabs { position: relative; }
+  .ui .tab { position: relative; }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(255,95,88,0.7); } 70% { box-shadow: 0 0 0 12px rgba(255,95,88,0); } 100% { box-shadow: 0 0 0 0 rgba(255,95,88,0); } }
+  .cue .ui .tab:not(.on), .cue .app[data-example] .rem:not(.set) { animation: ring 1.8s ease-out infinite; }
+  .cue .group:not(.plain) li:not(.done) i { animation: ring 1.8s ease-out infinite; border-color: var(--accent); }
+  .cue .ui .tab:not(.on)::after { content: "Tap"; position: absolute; top: -34px; left: 50%; transform: translateX(-50%); padding: 4px 10px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 650; pointer-events: none; }
+  .tryhint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: -6px 0 14px; font-size: 13.5px; color: var(--muted); text-align: center; }
+  .tryhint i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: ring 1.8s ease-out infinite; }
+  .banner { position: absolute; z-index: 8; left: 10px; right: 10px; top: 10px; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 20px; color: #fff; text-align: left;
+    background: rgba(44,44,46,0.92); border: 1px solid rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transform: translateY(-130%); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); pointer-events: none; }
+  .banner.in { transform: none; }
+  .banner b:first-child { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.6); }
+  .banner img, .note-icon { flex: none; width: 30px; height: 30px; border-radius: 8px; }
+  .banner div, .notif div { min-width: 0; flex: 1; }
+  .banner b, .notif b { display: block; font-size: 12.5px; font-weight: 650; line-height: 1.25; }
+  .banner span, .notif span { display: block; font-size: 12px; line-height: 1.3; color: rgba(255,255,255,0.8); }
+  .banner small, .notif small { float: right; font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 500; margin-left: 6px; }
+  /* Reminders section */
+  .remind { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 0 0 80px; }
+  .remind h2 { font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -0.025em; margin: 0 0 10px; line-height: 1.1; }
+  .remind .sub { color: var(--muted); margin: 0 0 26px; font-size: 16.5px; line-height: 1.5; max-width: 42ch; }
+  .rlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .rlist li { display: flex; gap: 14px; }
+  .rlist .ri { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); background: rgba(255,95,88,0.12); border: 1px solid rgba(255,95,88,0.25); }
+  .rlist h3 { margin: 0 0 3px; font-size: 16.5px; font-weight: 650; }
+  .rlist p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .lock { position: absolute; inset: 0; padding: 26px 12px; text-align: center; color: #fff; background: radial-gradient(120% 70% at 50% 110%, rgba(255,95,88,0.55), rgba(255,95,88,0) 60%), linear-gradient(180deg, #1b1412, #0b0b0d); }
+  .lock .day { margin: 18px 0 0; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.75); }
+  .lock .clock { margin: 0 0 22px; font-size: 64px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+  .notif { display: flex; gap: 9px; align-items: center; margin: 0 0 8px; padding: 10px 11px; border-radius: 18px; text-align: left; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.12); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .notif .cv { flex: none; width: 34px; height: 34px; border-radius: 9px; }
+  @media (max-width: 820px) { .remind { grid-template-columns: 1fr; gap: 36px; } .remind .stagemini { order: 2; } }
+  .stagemini { display: flex; justify-content: center; }
+  .try { text-align: center; margin: 16px 0 0; font-size: 13px; color: var(--faint); }
+  .try b { color: var(--muted); font-weight: 600; }
+  .results { padding: 0 0 28px; }
+  .results h2 { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -0.025em; margin: 0 0 6px; }
+  .results p.sub { color: var(--muted); margin: 0 0 22px; font-size: 16px; }
+  .results sup { color: var(--faint); font-size: 11px; }
+  .source { margin: 0 0 12px; color: var(--faint); font-size: 12px; }
+  .again { text-align: center; padding: 10px 0 80px; }
+  .again h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.025em; margin: 0 0 8px; }
+  .again .sub { color: var(--muted); margin: 0 auto 24px; max-width: 40ch; font-size: 16px; }
+  .cta { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 26px; background: var(--accent); color: var(--accent-ink); font-weight: 650; text-decoration: none; }
+  html { scroll-behavior: smooth; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 0 0 80px; }
+  .trio figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0; }
   .trio figcaption { align-self: stretch; }
-  .trio h3 { margin: 2px 0 6px; font-size: 21px; font-weight: 400; letter-spacing: -0.015em; }
-  .trio figcaption p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
-  .step { display: inline-grid; place-items: center; width: 30px; height: 30px; margin: 0 0 10px; border-radius: 50%; font-size: 15px; font-weight: 600; color: var(--text); background: var(--glass); border: 0.5px solid var(--edge); }
-  .phone { position: relative; width: min(240px, 70vw); border-radius: 38px; padding: 8px; background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03)); border: 0.5px solid var(--edge); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
-  .screen { position: relative; isolation: isolate; transform: translateZ(0); -webkit-mask-image: -webkit-radial-gradient(white, black); width: 100%; aspect-ratio: 660 / 1434; border-radius: 31px; overflow: hidden; background: #000; }
-  .app { position: absolute; inset: 0; overflow: hidden; background: #0A0908; }
-  .screen img.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-  .screen img.shot.sharefit { object-position: 42% top; }
-  .ui { width: 390px; height: 844px; transform-origin: top left; overflow: hidden; padding: 56px 18px 40px; color: #fff; }
-  .shotbar { position: absolute; left: 0; top: 0; background: transparent; pointer-events: none; }
-  .ui.still { padding-top: 58px; }
-  .sb { position: relative; z-index: 6; height: 56px; margin: -58px -18px 4px; padding: 0 30px 0 44px; display: flex; align-items: center; justify-content: space-between; background: transparent; font-size: 16px; text-shadow: 0 0 6px rgba(0,0,0,0.35); }
-  /* The screen runs behind the status bar like on a real iPhone (Tye 12-20): each shot has its top carried up under it (img/screens/*-full.jpg). */
+  .trio h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+  .trio figcaption p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .mini { width: min(240px, 70vw); border-radius: 38px; padding: 8px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+  .mini .screen { border-radius: 31px; }
+  .ui.still { position: relative; padding-top: 58px; overflow: hidden; }
+  .lh { margin: 0 0 12px; font-size: 22px; font-weight: 650; display: flex; justify-content: space-between; align-items: center; }
+  .lh i { font-style: normal; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 16px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.75); }
+  .pills { display: flex; gap: 8px; margin: 0 -18px 14px 0; white-space: nowrap; overflow: hidden; }
+  .pills span { flex: none; font-size: 14px; padding: 8px 13px; border-radius: 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.75); }
+  .pills b { font-weight: 500; color: rgba(255,255,255,0.45); margin-left: 4px; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { position: relative; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; display: flex; align-items: flex-end; }
+  .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0) 55%); }
+  .tile p { position: relative; z-index: 1; margin: 0; padding: 12px; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+  .tile small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.6); }
+  .tabbar { position: absolute; z-index: 5; left: 22px; right: 22px; bottom: 26px; height: 62px; border-radius: 31px; display: flex; justify-content: space-around; align-items: center; background: rgba(40,40,42,0.85); border: 1px solid rgba(255,255,255,0.12); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font-size: 11px; color: rgba(255,255,255,0.55); }
+  .tabbar span { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 16px; border-radius: 24px; }
+  .tabbar span::before { content: attr(data-i); font-size: 19px; line-height: 1; }
+  .tabbar .on { color: var(--accent); background: rgba(255,255,255,0.08); }
+  .me { margin: 0 0 18px auto; width: fit-content; max-width: 78%; padding: 11px 15px; border-radius: 20px; background: rgba(255,255,255,0.14); font-size: 15.5px; }
+  .ans { margin: 0 0 14px; font-size: 15.5px; line-height: 1.45; color: rgba(255,255,255,0.88); }
+  .acard { display: flex; gap: 12px; align-items: center; padding: 10px; margin: 0 0 10px; border-radius: 18px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); }
+  .acard .cv { flex: none; width: 52px; height: 68px; border-radius: 12px; }
+  .acard div { min-width: 0; }
+  .acard b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .acard em { display: block; margin-top: 3px; font-style: normal; font-size: 13px; color: var(--accent); font-weight: 600; }
+  .acard span.l { display: block; margin-top: 2px; font-size: 13px; color: rgba(255,255,255,0.5); }
+  .group.ask { margin: 0 0 16px; }
+  .group.ask li { min-height: 40px; font-size: 14.5px; }
+  .composer { position: absolute; left: 18px; right: 18px; bottom: 34px; height: 50px; border-radius: 25px; padding: 0 18px; display: flex; align-items: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.45); font-size: 15.5px; }
+  .ic { display: block; flex: none; }
+  .sb { position: sticky; top: -56px; z-index: 6; height: 56px; margin: -56px -18px 4px; padding: 0 30px 0 44px; display: flex; align-items: center; justify-content: space-between; background: #0E0D0C; font-size: 16px; }
   .sb b { font-weight: 650; letter-spacing: -0.01em; }
   .sb span { display: flex; align-items: center; gap: 6px; }
-  .batt { display: block; width: 26px; height: 13px; border-radius: 4px; border: 1.4px solid rgba(255,255,255,0.45); padding: 1.5px; }
+  .batt { display: block; width: 26px; height: 13px; border-radius: 4px; border: 1.4px solid rgba(255,255,255,0.45); padding: 1.5px; position: relative; }
   .batt i { display: block; height: 100%; width: 85%; border-radius: 2px; background: #fff; }
-  .swipehint { display: none; margin: 18px 0 0; text-align: center; font-size: 15px; color: var(--faint); }
-
-  /* Rook Pro: the main offer, lit coral; Free sits beside it, quieter. */
-  .pro { padding: var(--sec) 0 0; }
-  .pro .sub { margin-bottom: 36px; }
-  .plans { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: stretch; }
-  .plan { padding: 28px; border-radius: 28px; background: var(--glass); border: 0.5px solid var(--edge); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-  .plan.pro2 { background: radial-gradient(120% 90% at 100% 0%, rgba(255,106,92,0.26), rgba(255,106,92,0) 60%), rgba(255,255,255,0.06); border-color: rgba(255,106,92,0.45); }
-  .plan .tag { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244,239,234,0.66); }
-  .plan.pro2 .tag { color: var(--accent); }
-  .plan h3 { margin: 0 0 18px; font-size: 34px; letter-spacing: -0.02em; }
-  .plan h3 .pro-word { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.12em; }
-  .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .plan li { display: flex; gap: 10px; font-size: 16.5px; line-height: 1.45; color: rgba(244,239,234,0.86); }
-  .plan li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: rgba(244,239,234,0.4); }
-  .plan.pro2 li::before { background: var(--accent); }
-  .plan:not(.pro2) li { color: var(--muted); }
-
-  /* Questions */
-  .faq { padding: var(--sec) 0 0; max-width: 760px; }
-  .faq h2 { margin-bottom: 18px; }
-  .faq details { border-bottom: 0.5px solid rgba(255,255,255,0.12); }
-  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 4px; font-size: 18px; font-weight: 400; }
+  .ui.still .sb { position: relative; top: 0; margin-top: -58px; }
+  .acts .rem { display: flex; align-items: center; gap: 8px; }
+  .acts .circ { display: grid; place-items: center; }
+  .addnote { display: flex; align-items: center; gap: 10px; }
+  .stat { display: flex; align-items: center; gap: 8px; }
+  .vbtns span { color: #fff; }
+  .ltop { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 26px; }
+  .acct { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); }
+  .lay { display: flex; gap: 2px; padding: 4px; border-radius: 28px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); }
+  .lay i { width: 42px; height: 40px; border-radius: 20px; display: grid; place-items: center; color: rgba(255,255,255,0.75); }
+  .lay i.on { background: rgba(255,95,88,0.28); color: var(--accent); }
+  .lay .ic { width: 22px; height: 22px; }
+  .lh { margin: 0 0 18px; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .tiles { align-items: start; }
+  .lcard { position: relative; border-radius: 22px; overflow: hidden; background: #050505; border: 1px solid rgba(255,255,255,0.1); aspect-ratio: 9 / 16; display: flex; flex-direction: column; justify-content: center; }
+  .lcard .cov, .lcard .cov.tall { position: absolute; inset: 0; height: auto; }
+  .lcard p { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 40px 12px 12px; font-size: 15px; font-weight: 600; line-height: 1.22; background: linear-gradient(to top, rgba(0,0,0,0.9) 55%, rgba(0,0,0,0)); }
+  .lcard small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .donebadge { position: absolute; z-index: 2; top: 8px; left: 8px; display: flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 14px; font-size: 12.5px; color: rgba(255,255,255,0.85); background: rgba(90,50,40,0.75); border: 1px solid rgba(255,255,255,0.15); }
+  .nav { position: absolute; z-index: 7; left: 14px; right: 14px; bottom: 26px; display: flex; justify-content: space-between; align-items: center; }
+  .navpill { display: flex; gap: 2px; padding: 4px; border-radius: 34px; background: rgba(48,48,50,0.82); border: 1px solid rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .navpill span { width: 88px; height: 52px; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #fff; }
+  .navpill span.on { color: var(--accent); background: rgba(255,255,255,0.1); }
+  .navpill b { font-size: 11px; font-weight: 600; }
+  .navpill .ic { width: 22px; height: 22px; }
+  .askb { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(48,48,50,0.82); border: 1px solid rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .askb .ic { width: 26px; height: 26px; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 0 80px; }
+  .card {
+    padding: 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--stroke);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-bottom: 14px; }
+  .faq { padding: 0 0 72px; max-width: 760px; margin: 0 auto; }
+  .faq h2 { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -0.025em; margin: 0 0 18px; text-align: center; }
+  .faq details { border-bottom: 1px solid var(--stroke); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 4px; font-size: 16.5px; font-weight: 600; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint); transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s; }
+  .faq summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s; }
   .faq details[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
-  .faq details p { margin: 0 4px 18px; color: var(--muted); font-size: 16.5px; line-height: 1.6; max-width: 62ch; }
+  .faq details p { margin: 0 4px 18px; color: var(--muted); font-size: 15.5px; line-height: 1.6; max-width: 62ch; }
   .faq a { color: var(--accent); text-decoration: none; }
-
-  /* Last call */
-  .again { text-align: center; padding: var(--sec) 0 var(--sec); }
-  .again .sub { margin: 0 auto 32px; max-width: 38ch; text-wrap: balance; }
-  .cta { display: inline-flex; align-items: center; text-decoration: none; }
-  .source { margin: 0 0 12px; color: var(--faint); font-size: 12px; }
-  footer { border-top: 0.5px solid rgba(255,255,255,0.1); padding: 28px 0 48px; display: flex; flex-wrap: wrap; gap: 12px 24px; color: var(--faint); font-size: 14px; }
+  .share { margin: 14px 0 0; padding: 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--stroke); max-width: 440px; }
+  .share .spot { color: var(--text); margin: 0 0 4px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .share p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+  .share .row { display: flex; gap: 8px; }
+  .share code { flex: 1; min-width: 0; display: flex; align-items: center; padding: 0 14px; height: 44px; border-radius: 22px; background: rgba(0,0,0,0.35); border: 1px solid var(--stroke); font: 500 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; user-select: all; }
+  .share button { flex: none; height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+  footer { border-top: 1px solid var(--stroke); padding: 26px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--faint); font-size: 13px; }
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--text); }
+  @media (max-width: 820px) {
+    .phone { width: min(290px, 78vw); }
+    .hero { grid-template-columns: 1fr; gap: 44px; padding: 28px 0 56px; text-align: left; }
+    .features { grid-template-columns: 1fr; }
+    .trio { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 420px) {
+    form input[type=email] { flex: 1 1 100%; }
+  }
 
+  /* ===== 2026-11 app look =====
+     Matches the app after the lighter-coral pass: see-through 8% glass with no outlines on pills and chips,
+     solid coral only for the one action (Join), white glass for everything else, and the app's page ramp
+     as you scroll: Library charcoal at the top, Categories' watermelon corner in the middle, Ask's coral
+     lights around the sign-up at the bottom. */
+  section { position: relative; }
+  /* Page backdrops, the same maths as the app's PageBackground.swift (each ellipse's radii are fractions of the
+     section's width and height, like the app's Light struct), stretched to the full window width and faded
+     at their top and bottom so the sections blend. */
+  .backdrop { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); }
+  /* Library: charcoal fading to black, a 3% white light from above, darker edges. */
+  .backdrop.library { top: -120px; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent);
+    background:
+      radial-gradient(ellipse 125% 48% at 50% -12%, rgba(255,255,255,0.03), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 140% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%),
+      linear-gradient(180deg, #121110 0%, #0A0909 18%, #060505 40%, #040303 100%); }
+  /* Categories: watermelon light top-left, wine pool low right, a faint white light above. */
+  .backdrop.categories {
+    background:
+      radial-gradient(ellipse 112% 40% at 2% -14%, rgba(200,82,96,0.17), rgba(200,82,96,0) 72%),
+      radial-gradient(ellipse 104% 44% at 104% 58%, rgba(120,50,70,0.12), rgba(120,50,70,0) 72%),
+      radial-gradient(ellipse 168% 52% at 50% -10%, rgba(255,255,255,0.035), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 140% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%),
+      linear-gradient(180deg, #141011 0%, #0E0B0C 30%, #0A0908 60%); }
+  /* Ask: coral top-left, amber low right, a steel hint at the bottom. */
+  .backdrop.ask {
+    background:
+      radial-gradient(ellipse 90% 52% at 8% 4%, rgba(255,95,88,0.26), rgba(255,95,88,0.07) 48%, rgba(255,95,88,0) 74%),
+      radial-gradient(ellipse 60% 40% at 104% 78%, rgba(255,176,32,0.10), rgba(255,176,32,0) 70%),
+      radial-gradient(ellipse 78% 48% at 30% 104%, rgba(70,92,120,0.22), rgba(70,92,120,0) 72%),
+      #0A0908; }
+  /* Inside the phones: the screen's own backdrop. */
+  .app { background:
+      radial-gradient(ellipse 125% 48% at 50% -12%, rgba(255,255,255,0.03), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 140% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%),
+      linear-gradient(180deg, #121110 0%, #0A0909 18%, #060505 40%, #040303 100%); }
+  .app.askscreen { background:
+      radial-gradient(ellipse 90% 52% at 8% 4%, rgba(255,95,88,0.13), rgba(255,95,88,0.035) 48%, rgba(255,95,88,0) 74%),
+      radial-gradient(ellipse 60% 40% at 104% 78%, rgba(255,176,32,0.05), rgba(255,176,32,0) 70%),
+      radial-gradient(ellipse 78% 48% at 30% 104%, rgba(70,92,120,0.11), rgba(70,92,120,0) 72%),
+      #0A0908; }
+  .ui .sb { background: transparent; }
+
+  /* Glass without outlines (chips, pills, inputs, cards), a 1px top highlight instead, like the app's light glass. */
+  input[type=email] { border-color: transparent; background: var(--surface); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
+  input[type=email]:focus { border-color: rgba(247,246,244,0.28); }
+  button { color: var(--accent-ink); }
+  .chip { border: 0; background: var(--surface); }
+  .chip:not(.on) { color: var(--text); }
+  .chip.on { background: rgba(255,95,88,0.22); color: var(--text); border: 0; }
+  .pills span { border: 0; background: rgba(247,246,244,0.17); color: var(--text); }
+  .pills span:first-child { background: rgba(247,246,244,0.9); color: #0A0908; }
+  .pills span:first-child b { color: rgba(10,9,8,0.5); }
+  .card, .share, .group, .acard { border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
+  .group { background: rgba(247,246,244,0.08); }
+  .ui .tabs { border: 0; background: rgba(247,246,244,0.08); }
+  .ui .tab.on { background: rgba(247,246,244,0.16); }
+  .cat, .rem, .circ { border-color: transparent !important; }
+  .lcard { border: 1px solid rgba(255,255,255,0.08); background: #0A0908; }
+  .acct { border: 0; color: rgba(247,246,244,0.9); }
+  .lay { border: 0; background: rgba(247,246,244,0.08); }
+  .lay i.on { background: rgba(247,246,244,0.16); color: var(--text); }
+  .navpill, .askb { border-color: rgba(255,255,255,0.08); background: rgba(38,36,34,0.82); }
+  .navpill span.on { color: var(--accent); background: rgba(247,246,244,0.1); }
+  .composer { border: 0; background: rgba(247,246,244,0.08); }
+  .me { background: rgba(247,246,244,0.14); }
+  .rlist .ri { color: var(--text); background: rgba(247,246,244,0.08); border: 0; }
+  .lock { background: radial-gradient(120% 70% at 50% 110%, rgba(255,95,88,0.5), rgba(255,95,88,0) 60%), linear-gradient(180deg, #17110F, #0A0908); }
+  .share code { border: 0; background: rgba(0,0,0,0.35); }
+  .notif { border-color: transparent; background: rgba(247,246,244,0.14); }
+  .banner { border-color: transparent; }
+  .cue .ui .tab:not(.on)::after { color: var(--text); }
+
+  /* How it works: numbered like the onboarding steps. */
+  .how { padding: 24px 0 80px; }
+  .how > h2 { text-align: center; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -0.025em; margin: 0 0 8px; }
+  .how > p.sub { text-align: center; color: var(--muted); margin: 0 auto 44px; max-width: 44ch; font-size: 16.5px; line-height: 1.5; }
+  .how .trio { padding: 0; }
+  .step { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: 0 0 10px; border-radius: 50%; font-size: 14px; font-weight: 650; color: var(--text); background: rgba(247,246,244,0.12); }
+
+  /* Real app screenshots (Tye's iPhone, 2026-11-03), status bar redrawn at 9:41. */
+  .screen img.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0; display: block; }
+  .shotapp { background: #0A0908; }
+  .shotbar { position: absolute; left: 0; top: 0; background: transparent; pointer-events: none; overflow: hidden; }
+  /* The drawn share sheet, like the app's practice share in onboarding. */
+  .sharevid { position: absolute; inset: 0; background: #111 url(img/pho.jpg) center/cover; }
+  .sharevid::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.42); }
+  .shareui { padding: 58px 0 0; }
+  .shareui .sb { position: relative; z-index: 2; background: transparent; margin: -58px 0 0; padding: 0 30px 0 44px; }
+  .sheet { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 18px 16px 34px; border-radius: 30px 30px 0 0; background: #1C1C1E; color: var(--text); }
+  .sheet .grab { width: 38px; height: 5px; border-radius: 3px; margin: -8px auto 14px; background: rgba(255,255,255,0.25); }
+  .sheet .who2 { display: flex; gap: 10px; align-items: center; padding: 0 0 14px; margin: 0 0 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .sheet .who2 i { flex: none; width: 40px; height: 40px; border-radius: 9px; background: #111 url(img/pho.jpg) center/cover; }
+  .sheet .who2 b { display: block; font-size: 14px; font-weight: 600; }
+  .sheet .who2 span { display: block; font-size: 12.5px; color: rgba(255,255,255,0.5); }
+  .apps { display: flex; gap: 14px; margin: 0 0 16px; }
+  .apps span { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 58px; font-size: 11.5px; color: rgba(255,255,255,0.8); }
+  .apps i { display: block; width: 58px; height: 58px; border-radius: 14px; }
+  .apps .rk i { background: url(apple-touch-icon.png) center/cover no-repeat; }
+  .apps .rk { color: var(--text); font-weight: 650; }
+  .sheet .rows { border-radius: 14px; background: #2C2C2E; }
+  .sheet .rows p { margin: 0; padding: 14px 16px; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .sheet .rows p:last-child { border-bottom: 0; }
+  .saved { position: absolute; z-index: 3; left: 50%; top: 66px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 9px 16px 9px 10px; border-radius: 24px; white-space: nowrap;
+    font-size: 14px; font-weight: 600; color: var(--text); background: rgba(10,9,8,0.82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .saved i { width: 22px; height: 22px; border-radius: 6px; background: url(apple-touch-icon.png) center/cover no-repeat; }
+
+  /* Rook Pro, in two cards: free for good, Pro when you save a lot. Amber is the app's Pro colour. */
+  .perk { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 0 6px; font-size: 14px; font-weight: 600; color: #FFC94D; }
+  .perk i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #FFB020; }
+  .pro { padding: 0 0 80px; }
+  .pro > h2 { text-align: center; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -0.025em; margin: 0 0 8px; }
+  .pro > p.sub { text-align: center; color: var(--muted); margin: 0 auto 32px; max-width: 44ch; font-size: 16.5px; line-height: 1.5; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; margin: 0 auto; }
+  .plan { padding: 26px; border-radius: 26px; background: var(--surface); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .plan.pro2 { background: linear-gradient(160deg, rgba(255,176,32,0.12), rgba(247,246,244,0.06) 60%); box-shadow: inset 0 1px 0 rgba(255,201,77,0.18); }
+  .plan h3 { margin: 0 0 4px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  .plan.pro2 h3 { color: #FFC94D; }
+  .plan .price { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .plan li { display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: rgba(247,246,244,0.85); }
+  .plan li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: rgba(247,246,244,0.45); }
+  .plan.pro2 li::before { background: #FFB020; }
+
+  .again { padding: 60px 0 96px; }
+  .again .cta { color: var(--accent-ink); }
+  footer { border-top-color: rgba(255,255,255,0.08); }
+  @media (max-width: 820px) { .plans { grid-template-columns: 1fr; } .how { padding-top: 8px; } }
+
+  /* Spacing pass (2026-11-04): one rhythm for every section, so the page breathes evenly like the app. */
+  :root { --sec: clamp(88px, 11vw, 136px); --head: 12px; --gap: clamp(36px, 5vw, 56px); }
+  .results, .how, .remind, .pro, .faq { padding: var(--sec) 0 0; }
+  .again { padding: var(--sec) 0 var(--sec); }
+  .results { text-align: center; max-width: 640px; margin: 0 auto; padding-top: calc(var(--sec) * 0.6); }
+  .results + .how { padding-top: calc(var(--sec) * 0.75); }
+  .results p.sub { margin: 0 auto; max-width: 46ch; line-height: 1.55; text-wrap: balance; }
+  .results h2, .how > h2, .pro > h2, .faq h2, .again h2, .remind h2 { margin-bottom: var(--head); }
+  .how > p.sub, .pro > p.sub { margin-bottom: var(--gap); }
+  .how > h2:not(:has(+ p.sub)) { margin-bottom: var(--gap); }
+  .faq h2 { margin-bottom: calc(var(--gap) - 18px); }
+  .how .trio { gap: 40px; }
+  .trio h3 { margin-top: 2px; }
+  .remind .sub { margin-bottom: 32px; }
+  .rlist { gap: 22px; }
+  .again .sub { margin-bottom: 32px; max-width: 36ch; text-wrap: balance; }
+  .lead, .sub, .faq details p { text-wrap: pretty; }
+  footer { padding: 28px 0 48px; }
   @media (max-width: 820px) {
-    .hero { grid-template-columns: 1fr; gap: 40px; padding: 24px 0 48px; }
-    .reel { width: min(300px, 80vw); }
-    .mos { grid-template-columns: repeat(6, 1fr); gap: 5px; }
-    .mos i { border-radius: 7px; }
-    .wrapd { grid-template-columns: 1fr; gap: 56px; }
-    .gcards { grid-template-columns: 1fr; }
-    .plans { grid-template-columns: 1fr; }
-    /* Phones: How it works is a sideways swipe row. */
-    .trio { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -24px; padding: 84px 24px 8px; scroll-padding: 0 24px; overscroll-behavior-x: contain; }
-    .trio::-webkit-scrollbar { display: none; }
-    .trio figure { flex: 0 0 min(300px, 80vw); scroll-snap-align: start; }
-    .swipehint { display: block; }
-    .again { text-align: left; }
-    .again .sub { margin-left: 0; }
+    .how .trio { gap: 72px; }
+    .remind { gap: 44px; }
+    .results { text-align: left; }
+    .results p.sub { margin: 0; }
   }
+
+  /* Upscale pass (2026-11-04): lighter type, quieter accents, calmer demo cues. */
+  h1 { font-weight: 600; letter-spacing: -0.032em; }
+  h2, .trio h3 { font-weight: 600; }
+  .trio h3, .rlist h3, .plan h3, .card h3 { font-weight: 600; }
+  .faq summary { font-weight: 500; }
+  header span { font-weight: 600; }
+  .cta, form button { font-weight: 600; }
+  .perk { color: var(--muted); font-weight: 500; }
+  .perk i { background: rgba(247,246,244,0.4); position: relative; top: -2px; }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(247,246,244,0.28); } 80% { box-shadow: 0 0 0 9px rgba(247,246,244,0); } 100% { box-shadow: 0 0 0 0 rgba(247,246,244,0); } }
+  .cue .ui .tab:not(.on), .cue .app[data-example] .rem:not(.set) { animation-duration: 2.6s; }
+  .cue .group:not(.plain) li:not(.done) i { animation: none; border-color: rgba(247,246,244,0.35); }
+  .cue .ui .tab:not(.on)::after { background: rgba(247,246,244,0.16); color: var(--text); font-weight: 500; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .tryhint i { animation-duration: 2.6s; }
+  /* Phones: How it works is a sideways swipe row instead of three tall phones stacked. */
+  @media (max-width: 820px) {
+    .how .trio { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin: 0 -20px; padding: 0 20px 8px; scroll-padding: 0 20px; overscroll-behavior-x: contain; }
+    .how .trio::-webkit-scrollbar { display: none; }
+    .how .trio figure { flex: 0 0 76%; scroll-snap-align: start; align-items: flex-start; }
+    .how .trio .mini { width: 100%; }
+    .how .swipehint { display: block; }
+  }
+  .swipehint { display: none; margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--faint); }
+
+  .screen img.shot.sharefit { object-position: 42% top; }
+
+  /* Readability pass (2026-11-04), sized like apple.com: 17px body, 1.47 line height, brighter secondary text,
+     24px phone gutters, and phone pictures that leave room for their captions on every screen size. */
+  :root { --muted: rgba(247,246,244,0.72); --faint: rgba(247,246,244,0.5); }
+  body { font-size: 17px; line-height: 1.47; letter-spacing: -0.01em; }
+  .trio figcaption p, .rlist p, .plan li, .faq details p { font-size: 17px; line-height: 1.47; }
+  .trio h3, .rlist h3 { font-size: 19px; }
+  .faq summary { font-size: 17px; padding: 20px 4px; }
+  .remind .sub, .how > p.sub, .pro > p.sub, .results p.sub, .again .sub { font-size: 19px; line-height: 1.42; }
+  .perk { font-size: 15px; }
+  .note, .count { font-size: 14px; }
+  footer { font-size: 14px; gap: 12px 24px; }
+  .step { width: 30px; height: 30px; font-size: 15px; }
   @media (max-width: 734px) {
-    h1 { font-size: clamp(46px, 13vw, 58px); }
-    h2 { font-size: clamp(36px, 10vw, 44px); }
-    .lead { max-width: none; }
-    .decks { gap: 24px; }
-    .dk { width: 80px; height: 142px; }
-    .pill { padding: 5px 10px; } .pill b { font-size: 12px; } .pill span { font-size: 12px; }
+    .wrap { padding: 0 24px; }
+    h1 { font-size: clamp(40px, 11vw, 48px); line-height: 1.04; }
+    .lead { font-size: 19px; line-height: 1.42; max-width: none; }
+    .results h2, .how > h2, .pro > h2, .faq h2, .again h2, .remind h2 { font-size: clamp(28px, 8vw, 34px); line-height: 1.12; }
+    .phone { width: min(280px, 72vw); }
+    .stagemini .phone { width: min(250px, 62vw); }
+    .how .trio { margin: 0 -24px; padding: 0 24px 8px; scroll-padding: 0 24px; gap: 20px; }
+    .how .trio figure { flex: 0 0 min(300px, 80vw); align-items: center; }
+    .how .trio .mini { width: min(240px, 60vw); }
+    .how .trio figcaption { text-align: left; }
+    .swipehint { font-size: 15px; }
+    form input[type=email], form button { font-size: 17px; height: 54px; }
+    .plan { padding: 24px; }
+    footer { padding: 32px 0 56px; }
   }
-  /* Phones: once the email box scrolls away, a pill brings you back to it (hidden near the last call and after joining). */
-  .sticky { display: none; }
-  @media (max-width: 820px) {
-    .sticky { display: flex; position: fixed; z-index: 5; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); height: 52px; padding: 0 26px; align-items: center; border-radius: 26px;
-      background: var(--accent); color: var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,0.55);
-      transform: translate(-50%, 140%); opacity: 0; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s; pointer-events: none; }
-    .sticky.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-  }
-  /* Headings arrive like the words in the reels: each word blurs and rises in as it scrolls into view. */
-  .rv .w { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(14px); transition: opacity 0.7s, filter 0.7s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i) * 55ms); }
-  .rv .in .w { opacity: 1; filter: none; transform: none; }
+
+  /* Small phones match the screenshots' shape (660x1434), so object-fit: cover no longer trims the sides
+     and the app's own side margins show in full (Tye 2026-11-06: cards looked jammed against the edges). */
+  .phone.mini { aspect-ratio: auto; }
+  .phone.mini .screen { height: auto; aspect-ratio: 660 / 1434; }
 </style>
 </head>
 <body>
-  <a class="sticky" id="sticky" href="#join" aria-hidden="true" tabindex="-1">Get early access</a>
-  <div id="grain" aria-hidden="true"></div>
   <div class="wrap">
     <header>
       <img src="mark.png" alt="">
@@ -288,17 +550,16 @@
     </header>
 
     <section class="hero">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/library.jpg);--p1:75 119 153;--p2:170 72 58;--p3:155 158 155"></div>
-      <div class="copy">
-        <p class="k">Your saved posts</p>
-        <h1>The videos you save, <em>actually used.</em></h1>
+      <div class="backdrop library" aria-hidden="true"></div>
+      <div>
+        <h1>The videos<br>you save,<br><em>actually used.</em></h1>
         <p class="lead">Share a TikTok, Reel or YouTube video to Rook. It turns it into steps and lists, and brings it back when you need it.</p>
         <form id="join" novalidate>
           <input type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required aria-label="Email">
           <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit">Get early access</button>
         </form>
-        <p class="perk"><svg class="star" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg><span>The first 10 get a month of Rook Pro free. The first 25 get the iPhone beta before launch.</span></p>
+        <p class="perk"><i></i>The first 10 get a month of Rook Pro free. The first 25 get the iPhone beta before launch.</p>
         <p class="note" id="note" role="status">For iPhone. We'll only email you about Rook.</p>
         <p class="count" id="count" hidden><b></b> people are already waiting.</p>
         <div class="share" id="share" hidden>
@@ -307,109 +568,187 @@
           <div class="row"><code id="link"></code><button type="button" id="copy">Share</button></div>
         </div>
       </div>
-      <figure class="reel">
-        <div class="phone"><div class="screen"><img class="shot" src="img/screens/library.jpg" width="660" height="1434" alt="Rook Library: your saves from TikTok, Instagram and YouTube in one place, with covers, creators and filters"></div></div>
-      </figure>
+      <div class="stage">
+        <div>
+        <div class="chips" role="tablist" aria-label="Example saves">
+          <button type="button" class="chip" data-show="demo" hidden>Watch it</button>
+          <button type="button" class="chip on" data-show="recipe">Recipe</button>
+          <button type="button" class="chip" data-show="places">Places</button>
+          <button type="button" class="chip" data-show="workout">Workout</button>
+          <button type="button" class="chip" data-show="event">Event</button>
+          <button type="button" class="chip" data-show="explainer">Explainer</button>
+        </div>
+        <p class="tryhint"><i></i>It's live. Tap the tabs, tick a line, or tap Remind me.</p>
+        <div class="phone">
+          <div class="screen" id="screen">
+            <div class="banner" id="banner" aria-live="polite"><img src="mark.png" alt=""><div><b><small>now</small>Rook</b><b id="bwhat"></b><span id="bwhy"></span></div></div>
+            <div class="app demo" data-example="demo" hidden><video muted playsinline loop preload="metadata" src="demo.mp4"></video></div>
+            <div class="app" data-example="recipe">
+              <div class="ui"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div>
+                <div class="video" style="background:#111 url(img/pho.jpg) center/cover"><span class="seek" hidden></span><div class="vbtns"><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg></span></div></div>
+                <div class="bar"><i></i></div>
+                <div class="who"><span class="av">K</span><b>kitchenbyleo</b></div>
+                <p class="ttl">Weeknight Beef Pho</p>
+                <div class="meta"><span>3 wk. ago</span></div>
+                <div class="acts"><span class="open">Open post</span><span class="rem"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg> Remind me</span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="8" width="14" height="12" rx="2.6"/><path d="M8.5 5h10M10.5 2.5h6"/><circle cx="6" cy="18" r="4" fill="currentColor" stroke="none"/><path d="M6 16v4M4 18h4" stroke="#3a3a3c" stroke-width="1.6"/></svg></span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span></div>
+                <p class="addnote"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h5.5"/><path d="M17.5 3.5l3 3L12 15H9v-3z"/></svg> Add note</p>
+                <div class="tabs" role="tablist">
+                  <button type="button" role="tab" class="tab on" data-tab="overview" aria-selected="true">Overview</button>
+                  <button type="button" role="tab" class="tab" data-tab="second" aria-selected="false">How to make</button>
+                </div>
+                <div class="pane" data-pane="overview">
+                  <p class="stat"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.2A5 5 0 0 1 21 19"/></svg> 4 bowls <span class="dotsep">·</span> <svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> 40 min</p>
+                  <p class="gist">Leo shortcuts pho with store-bought broth: char the aromatics, toast the spices, and pour it boiling over thin raw beef.</p>
+                  <p class="glabel">Broth</p><ul class="group"><li><i></i><span>Beef broth</span><em>8 cups</em></li><li><i></i><span>Onion and ginger</span><em>1 each</em></li><li><i></i><span>Star anise</span><em>3</em></li><li><i></i><span>Fish sauce</span><em>2 tbsp</em></li></ul><p class="glabel">Bowls</p><ul class="group"><li><i></i><span>Rice noodles</span><em>14 oz</em></li><li><i></i><span>Sirloin, sliced thin</span><em>½ lb</em></li><li><i></i><span>Thai basil, lime, sprouts</span><em>to serve</em></li></ul>
+                </div>
+                <div class="pane" data-pane="second" hidden>
+                  <ol class="nsteps"><li data-t="0:06"><b>1</b><div><p>Char the onion and ginger in a dry pot until blackened.</p><div class=chiprow><span class="chipx">1 Onion</span><span class="chipx">1 knob Ginger</span></div></div><span class="ts">▶ 0:06</span></li><li data-t="0:18"><b>2</b><div><p>Toast the star anise, add the broth and simmer 20 minutes.</p><div class=chiprow><span class="chipx">3 Star anise</span><span class="chipx">8 cups Beef broth</span></div></div><span class="ts">▶ 0:18</span></li><li data-t="0:41"><b>3</b><div><p>Season with fish sauce and cook the noodles.</p><div class=chiprow><span class="chipx">2 tbsp Fish sauce</span></div></div><span class="ts">▶ 0:41</span></li><li data-t="0:55"><b>4</b><div><p>Lay raw beef on the noodles and ladle the boiling broth over.</p></div><span class="ts">▶ 0:55</span></li></ol>
+                </div>
+              </div>
+            </div>
+            <div class="app" data-example="places" hidden>
+              <div class="ui"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div>
+                <div class="video" style="background:#111 url(img/cafe.jpg) center/cover"><span class="seek" hidden></span><div class="vbtns"><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg></span></div></div>
+                <div class="bar"><i></i></div>
+                <div class="who"><span class="av">C</span><b>cdmx.eats</b></div>
+                <p class="ttl">A Perfect Day in Roma Norte</p>
+                <div class="meta"><span>1 wk. ago</span></div>
+                <div class="acts"><span class="open">Open post</span><span class="rem"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg> Remind me</span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="8" width="14" height="12" rx="2.6"/><path d="M8.5 5h10M10.5 2.5h6"/><circle cx="6" cy="18" r="4" fill="currentColor" stroke="none"/><path d="M6 16v4M4 18h4" stroke="#3a3a3c" stroke-width="1.6"/></svg></span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span></div>
+                <p class="addnote"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h5.5"/><path d="M17.5 3.5l3 3L12 15H9v-3z"/></svg> Add note</p>
+                <div class="tabs" role="tablist">
+                  <button type="button" role="tab" class="tab on" data-tab="overview" aria-selected="true">Overview</button>
+                  <button type="button" role="tab" class="tab" data-tab="second" aria-selected="false">The list</button>
+                </div>
+                <div class="pane" data-pane="overview">
+                  <p class="stat"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> 4 spots <span class="dotsep">·</span> <svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg> All walkable</p>
+                  <p class="gist">Coffee in a plant-filled courtyard, an old mansion garden, then a grill board dinner, all a short walk apart in Mexico City.</p>
+                  <p class="glabel">Spots</p><ul class="group plain"><li><span>Courtyard café</span><em>Roma Norte</em></li><li><span>Mansion gardens</span><em>Juárez</em></li><li><span>Grill board dinner</span><em>Condesa</em></li><li><span>Mezcal nightcap</span><em>Roma Sur</em></li></ul>
+                </div>
+                <div class="pane" data-pane="second" hidden>
+                  <ol class="nsteps"><li data-t="0:04"><b>1</b><div><p>Morning coffee under the monstera in a sunlit courtyard.</p><div class=chiprow><span class="chipx">Roma Norte</span></div></div><span class="ts">▶ 0:04</span></li><li data-t="0:17"><b>2</b><div><p>Walk the gardens of a 1900s mansion, best when the jacarandas bloom.</p><div class=chiprow><span class="chipx">Juárez</span></div></div><span class="ts">▶ 0:17</span></li><li data-t="0:31"><b>3</b><div><p>Share a grill board with salsas and pickled radish.</p><div class=chiprow><span class="chipx">Condesa</span></div></div><span class="ts">▶ 0:31</span></li><li data-t="0:46"><b>4</b><div><p>End with a mezcal flight around the corner.</p><div class=chiprow><span class="chipx">Roma Sur</span></div></div><span class="ts">▶ 0:46</span></li></ol>
+                </div>
+              </div>
+            </div>
+            <div class="app" data-example="workout" hidden>
+              <div class="ui"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div>
+                <div class="video" style="background:#111 url(img/kettlebell.jpg) center/cover"><span class="seek" hidden></span><div class="vbtns"><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg></span></div></div>
+                <div class="bar"><i></i></div>
+                <div class="who"><span class="av">K</span><b>kb.withsam</b></div>
+                <p class="ttl">Full Body Kettlebell Complex</p>
+                <div class="meta"><span>2 wk. ago</span></div>
+                <div class="acts"><span class="open">Open post</span><span class="rem"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg> Remind me</span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="8" width="14" height="12" rx="2.6"/><path d="M8.5 5h10M10.5 2.5h6"/><circle cx="6" cy="18" r="4" fill="currentColor" stroke="none"/><path d="M6 16v4M4 18h4" stroke="#3a3a3c" stroke-width="1.6"/></svg></span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span></div>
+                <p class="addnote"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h5.5"/><path d="M17.5 3.5l3 3L12 15H9v-3z"/></svg> Add note</p>
+                <div class="tabs" role="tablist">
+                  <button type="button" role="tab" class="tab on" data-tab="overview" aria-selected="true">Overview</button>
+                  <button type="button" role="tab" class="tab" data-tab="second" aria-selected="false">Workout</button>
+                </div>
+                <div class="pane" data-pane="overview">
+                  <p class="stat"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M3 8.5h18M5 6.5v4M19 6.5v4M8.5 8.5 12 11l3.5-2.5M12 11v4.5M12 15.5 9 21M12 15.5 15 21"/></svg> 4 moves</p><p class="sub2">5 rounds, 90 sec rest between rounds, all four moves = 1 round</p><p class="gist">One kettlebell, four moves back to back: swings, goblet squats, presses and rows for a full-body session at home.</p><p class="eqlabel">Equipment</p><p class="eq">Kettlebell</p>
+                </div>
+                <div class="pane" data-pane="second" hidden>
+                  <ol class="nsteps"><li data-t="0:04"><b>1</b><div><p>Kettlebell swing</p><small>5 × 10 · Rest 90 sec</small></div><span class="ts">▶ 0:04</span></li><li data-t="0:11"><b>2</b><div><p>Goblet squat</p><small>5 × 8 · Rest 90 sec</small></div><span class="ts">▶ 0:11</span></li><li data-t="0:18"><b>3</b><div><p>Single arm press</p><small>5 × 6 each side · Rest 90 sec</small></div><span class="ts">▶ 0:18</span></li><li data-t="0:26"><b>4</b><div><p>Bent-over row</p><small>5 × 8 each side · Rest 90 sec</small></div><span class="ts">▶ 0:26</span></li></ol>
+                </div>
+              </div>
+            </div>
+            <div class="app" data-example="event" hidden>
+              <div class="ui"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div>
+                <div class="video" style="background:#111 url(img/tower.jpg) center/cover"><span class="seek" hidden></span><div class="vbtns"><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg></span></div></div>
+                <div class="bar"><i></i></div>
+                <div class="who"><span class="av">R</span><b>la.after.dark</b></div>
+                <p class="ttl">Seafood Tower Thursdays</p>
+                <div class="meta"><span>4 days ago</span></div>
+                <div class="acts"><span class="open">Open post</span><span class="rem"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg> Remind me</span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="8" width="14" height="12" rx="2.6"/><path d="M8.5 5h10M10.5 2.5h6"/><circle cx="6" cy="18" r="4" fill="currentColor" stroke="none"/><path d="M6 16v4M4 18h4" stroke="#3a3a3c" stroke-width="1.6"/></svg></span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span></div>
+                <p class="addnote"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h5.5"/><path d="M17.5 3.5l3 3L12 15H9v-3z"/></svg> Add note</p>
+                <div class="tabs" role="tablist">
+                  <button type="button" role="tab" class="tab on" data-tab="overview" aria-selected="true">Overview</button>
+                  <button type="button" role="tab" class="tab" data-tab="second" aria-selected="false">Sections</button>
+                </div>
+                <div class="pane" data-pane="overview">
+                  <div class="point"><span>The point</span>A two-tier seafood tower is half price every Thursday night, and the deal ends Nov 12.</div><dl class="facts"><dt>When</dt><dd>Thursdays, 6 to 10 PM</dd><dt>Last one</dt><dd>Thu, Nov 12</dd><dt>Where</dt><dd>Downtown LA</dd><dt>Price</dt><dd>$95, feeds two or three</dd></dl><ul class="bul"><li>Book a table, walk-ins wait over an hour</li><li>Ask for the garlic prawns warm</li><li>Oysters change daily, so ask what came in</li></ul>
+                </div>
+                <div class="pane" data-pane="second" hidden>
+                  <ol class="secs"><li data-t="0:02"><div class="hd"><h4>What comes on the tower</h4><span class="ts">▶ 0:02</span></div><p>Prawns, crab claws, razor clams, cockles and oysters</p></li><li data-t="0:15"><div class="hd"><h4>How to get a table</h4><span class="ts">▶ 0:15</span></div><p>Reservations open a week ahead</p><p>Bar seats are first come, first served</p></li><li data-t="0:29"><div class="hd"><h4>Worth adding</h4><span class="ts">▶ 0:29</span></div><p>A glass of the house white and extra aioli</p></li></ol>
+                </div>
+              </div>
+            </div>
+            <div class="app" data-example="explainer" hidden>
+              <div class="ui"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div>
+                <div class="video" style="background:#111 url(img/space.jpg) center/cover"><span class="seek" hidden></span><div class="vbtns"><span><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span><span><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg></span></div></div>
+                <div class="bar"><i></i></div>
+                <div class="who"><span class="av">A</span><b>astro.anna</b></div>
+                <p class="ttl">How Webb Sees the First Galaxies</p>
+                <div class="meta"><span>1 wk. ago</span></div>
+                <div class="acts"><span class="open">Open post</span><span class="rem"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg> Remind me</span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="8" width="14" height="12" rx="2.6"/><path d="M8.5 5h10M10.5 2.5h6"/><circle cx="6" cy="18" r="4" fill="currentColor" stroke="none"/><path d="M6 16v4M4 18h4" stroke="#3a3a3c" stroke-width="1.6"/></svg></span><span class="circ"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span></div>
+                <p class="addnote"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h5.5"/><path d="M17.5 3.5l3 3L12 15H9v-3z"/></svg> Add note</p>
+                <div class="tabs" role="tablist">
+                  <button type="button" role="tab" class="tab on" data-tab="overview" aria-selected="true">Overview</button>
+                  <button type="button" role="tab" class="tab" data-tab="second" aria-selected="false">Sections</button>
+                </div>
+                <div class="pane" data-pane="overview">
+                  <div class="point"><span>The point</span>Webb can see galaxies from the early universe because their light has been stretched into infrared on its 13-billion-year trip to us.</div><dl class="facts"><dt>Topics</dt><dd>Redshift; how Webb works</dd><dt>Mirror</dt><dd>6.5 m, 18 gold segments</dd><dt>Distance from Earth</dt><dd>1.5 million km</dd></dl><ul class="bul"><li>Light from far galaxies takes billions of years to arrive, so you see them as they were</li><li>The universe expanding stretches that light into infrared, which our eyes can't see</li><li>A sunshield the size of a tennis court keeps the telescope cold enough to catch faint heat</li></ul>
+                </div>
+                <div class="pane" data-pane="second" hidden>
+                  <ol class="secs"><li data-t="0:03"><div class="hd"><h4>Looking back in time</h4><span class="ts">▶ 0:03</span></div><p>Distant light is old light, so far away also means long ago</p></li><li data-t="0:21"><div class="hd"><h4>Why it has to be infrared</h4><span class="ts">▶ 0:21</span></div><p>Expansion stretches visible light into longer wavelengths</p><p>Hubble mostly sees visible light, Webb is built for infrared</p></li><li data-t="0:44"><div class="hd"><h4>A mirror made of gold</h4><span class="ts">▶ 0:44</span></div><p>18 hexagon segments unfolded in space into one 6.5 m mirror</p></li><li data-t="1:12"><div class="hd"><h4>Parked 1.5 million km out</h4><span class="ts">▶ 1:12</span></div><p>Webb orbits a quiet point beyond the Moon</p><p>The shield blocks the Sun, Earth and Moon at once</p></li></ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
     </section>
 
-    <section data-wash class="how" aria-label="How Rook works">
-      <div class="wash on" data-step="0" aria-hidden="true" style="--w:url(img/glow/share.jpg);--p1:153 86 66;--p2:158 151 142;--p3:63 100 153"></div>
-      <div class="wash" data-step="1" aria-hidden="true" style="--w:url(img/glow/albums.jpg);--p1:158 152 147;--p2:153 87 57;--p3:158 152 147"></div>
-      <div class="wash" data-step="2" aria-hidden="true" style="--w:url(img/glow/ask.jpg);--p1:76 115 153;--p2:152 157 158;--p3:153 76 86"></div>
-            <p class="k">How it works</p>
-      <h2>From a save to something you use</h2>
+    <section class="results reveal">
+      <h2>Most saves never get opened again</h2>
+      <p class="sub">Only 1 in 3 people who save recipes on social media say they often cook them.<sup>*</sup> Rook is here to take the doom out of doomscrolling, so the recipes, places and tips you find actually get used.</p>
+    </section>
+
+    <section class="how" aria-label="How Rook works">
+      <div class="backdrop categories" aria-hidden="true"></div>
+      <h2 class="reveal">How it works</h2>
             <div class="trio">
-      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(201,120,59,0.85);--g2:rgba(58,121,232,0.54)"><div class="screen"><div class="app shotapp"><img class="shot sharefit" src="img/screens/share-full.jpg" alt="The share sheet on a saved video, with Rook in the apps row" width="660" height="1327"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">1</span><h3>Share it to Rook</h3><p>Tap Share on any TikTok, Reel or YouTube video and pick Rook.</p></figcaption></figure>
-      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(205,88,44,0.85);--g2:rgba(180,106,47,0.61)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/albums-full.jpg" alt="Rook Albums: live deals, and albums like Travel, Recipes, Restaurants and Music filled on their own" width="660" height="1434"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">2</span><h3>It organizes itself</h3><p>Saves sort into albums like Travel and Recipes on their own, and codes and dates get pulled out for you.</p></figcaption></figure>
-      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(52,96,113,0.9);--g2:rgba(137,92,103,0.71)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/ask-full.jpg" alt="Rook Ask: asked what to watch tonight, it answers from saved posts, with where each one is streaming" width="660" height="1434"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">3</span><h3>Ask your saves</h3><p>Plan a night out from your saved spots, build a shopping list, or find that one video.</p></figcaption></figure>
+      <figure class="reveal"><div class="phone mini"><div class="screen"><div class="app shotapp"><img class="shot sharefit" src="img/screens/share.jpg" alt="The share sheet on a saved video, with Rook in the apps row" width="660" height="1232"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">1</span><h3>Share it to Rook</h3><p>Tap Share on any TikTok, Reel or YouTube video and pick Rook.</p></figcaption></figure>
+      <figure class="reveal"><div class="phone mini"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/albums.jpg" alt="Rook Albums: live deals, and albums like Travel, Recipes, Restaurants and Music filled on their own" width="660" height="1434"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">2</span><h3>It organizes itself</h3><p>Saves sort into albums like Travel and Recipes on their own, and codes and dates get pulled out for you.</p></figcaption></figure>
+      <figure class="reveal"><div class="phone mini"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/ask.jpg" alt="Rook Ask: asked what to watch tonight, it answers from saved posts, with where each one is streaming" width="660" height="1434"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">3</span><h3>Ask your saves</h3><p>Plan a night out from your saved spots, build a shopping list, or find that one video.</p></figcaption></figure>
       </div>
       <p class="swipehint" aria-hidden="true">Swipe for the next step</p>
     </section>
 
-    <section data-wash class="mos" aria-hidden="true">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/garden.jpg);--p1:75 107 153;--p2:149 158 154;--p3:99 153 104"></div>
-        <i style="background-image:url(img/pasta.jpg)"></i>
-        <i style="background-image:url(img/cafe.jpg)"></i>
-        <i style="background-image:url(img/sneakers.jpg)"></i>
-        <i style="background-image:url(img/kettlebell.jpg)"></i>
-        <i style="background-image:url(img/beach.jpg)"></i>
-        <i style="background-image:url(img/concert.jpg)"></i>
-        <i style="background-image:url(img/tower.jpg)"></i>
-        <i style="background-image:url(img/home.jpg)"></i>
-        <i style="background-image:url(img/falls.jpg)"></i>
-        <i style="background-image:url(img/pho.jpg)"></i>
-        <i style="background-image:url(img/space.jpg)"></i>
-        <i style="background-image:url(img/garden.jpg)"></i>
-    </section>
-
-    <section class="results">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/pasta.jpg);--p1:142 149 158;--p2:76 99 153;--p3:153 61 38"></div>
-      <p class="big"><em>1 in 3</em></p>
-      <p class="bigsub">people who save recipes on social media say they often cook them.<sup>*</sup></p>
-      <p class="sub">The rest sit in a folder nobody opens. Rook is here to take the doom out of doomscrolling, so the recipes, places and tips you find actually get used.</p>
-    </section>
-
-    <section data-wash class="wrapd" aria-label="An example library">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/beach.jpg);--p1:38 115 153;--p2:158 143 145;--p3:153 102 76"></div>
+    <section class="remind reveal" id="reminders" aria-label="Reminders">
       <div>
-        <p class="k">What 87 saves look like in Rook</p>
-        <h2>Sorted the second you share them</h2>
-        <ul class="rows">
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i></span><div><p class="rt"><b>Recipes</b><span class="lead1">34</span></p><span class="bar"><i class="leadbar" style="width:100%"></i></span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i></span><div><p class="rt"><b>Workouts</b><span>20</span></p><span class="bar"><i style="width:59%;background:rgba(244,239,234,0.7)"></i></span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/tower.jpg)"></i><i style="background-image:url(img/cafe.jpg)"></i></span><div><p class="rt"><b>Places to eat</b><span>14</span></p><span class="bar"><i style="width:41%;background:rgba(244,239,234,0.5)"></i></span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i></span><div><p class="rt"><b>Trips</b><span>9</span></p><span class="bar"><i style="width:26%;background:rgba(244,239,234,0.38)"></i></span></div></li>
+        <h2>It comes back when you need it.</h2>
+        <p class="sub">Rook brings the right save back at the right moment, so the recipe gets cooked and the pop-up doesn't pass you by.</p>
+        <ul class="rlist">
+          <li><span class="ri"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg></span><div><h3>Remind me, on any save</h3><p>Tonight, tomorrow morning, this weekend, or any day you pick. One tap.</p></div></li>
+          <li><span class="ri"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><h3>Rook spots the dates</h3><p>A pop-up, a ticket drop, a last day: Rook offers a reminder before it's gone.</p></div></li>
+          <li><span class="ri"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><div><h3>Near a spot you saved</h3><p>Walk past a restaurant or place you saved, and Rook gives you a nudge.</p></div></li>
+          <li><span class="ri"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><div><h3>Never noisy</h3><p>One nudge a day at most, never at night, and only the kinds you turn on.</p></div></li>
         </ul>
       </div>
-      <div class="albums">
-        <p class="k">Albums Rook makes on its own</p>
-        <div class="decks">
-        <div class="dk"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i><i style="background-image:url(img/pasta.jpg)"></i><span class="pill"><b>Pasta night</b><span>12</span></span></div>
-        <div class="dk"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/tower.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i><span class="pill"><b>Leg day</b><span>9</span></span></div>
-        <div class="dk"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i><i style="background-image:url(img/cafe.jpg)"></i><span class="pill"><b>CDMX</b><span>7</span></span></div>
-        </div>
-        <p class="callout"><svg class="star" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg><span>Your oldest save is from 2022. Rook finally gets to it.</span></p>
-      </div>
+      <div class="stagemini"><div class="phone mini"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/upcoming.jpg" alt="Rook Upcoming: your reminders, plus events and releases from your saves, by date" width="660" height="1434"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div></div>
     </section>
 
-    <section data-wash class="gets" aria-label="What you get">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/sneakers.jpg);--p1:153 44 38;--p2:54 153 144;--p3:99 153 118"></div>
-      <p class="k">What you get from each one</p>
-      <h2>Every save, ready to use</h2>
-      <div class="gcards">
-        <div class="gcard"><span class="cv" style="background-image:url(img/pho.jpg)"></span><div><span class="t">Recipe</span><b>Weeknight beef pho</b><span class="g">Ingredients, steps and a shopping list.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/kettlebell.jpg)"></span><div><span class="t">Workout</span><b>Kettlebell full body, 20 min</b><span class="g">Every move with sets and reps.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/cafe.jpg)"></span><div><span class="t">Place</span><b>A café you saved in March</b><span class="g">Where it is, what to order, and a nudge when you walk by.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/tower.jpg)"></span><div><span class="t">Event</span><b>Seafood tower Thursdays</b><span class="g">The date, a reminder before it ends, and tickets.</span></div></div>
-      </div>
-    </section>
-
-
-    <section class="pro" id="pro" aria-label="Rook Pro">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/tower.jpg);--p1:158 155 154;--p2:153 101 76;--p3:158 155 154"></div>
-      <p class="k">Rook Pro</p>
-      <h2>Get the most out of every save</h2>
-      <p class="sub">Rook Pro breaks down everything you save, in full. Recipes come with a shopping list, workouts with every set and rep, trips with every stop mapped, and Ask can plan your week from all of it.</p>
+    <section class="pro reveal" id="pro" aria-label="Rook Pro">
+      <h2>Saving is free, for good</h2>
+      <p class="sub">Rook Pro is there if you save a lot and want every video broken down.</p>
       <div class="plans">
-        <div class="plan pro2"><p class="tag">Try it free for 2 weeks</p><h3>Rook <span class="pro-word">Pro</span></h3><ul><li>Full breakdowns on everything you save</li><li>Recipe cards with a shopping list, steps and timestamps</li><li>Long videos broken down in full</li><li>60 Ask questions a month</li></ul></div>
-        <div class="plan"><p class="tag">Free</p><h3>Rook</h3><ul><li>Save from TikTok, Instagram and YouTube</li><li>Your Library, albums and reminders</li><li>5 full breakdowns and 5 Ask questions a month</li></ul></div>
+        <div class="plan"><h3>Rook</h3><p class="price">Free, for good</p><ul><li>Save from TikTok, Instagram and YouTube</li><li>Your Library, albums and reminders</li><li>5 full breakdowns and 5 Ask questions a month</li><li>A quick summary on every other save</li></ul></div>
+        <div class="plan pro2"><h3>Rook Pro</h3><p class="price">For people who save a lot · try it free</p><ul><li>Full breakdowns on everything you save</li><li>Recipe cards, steps and timestamps</li><li>Long videos broken down in full</li><li>60 Ask questions a month</li></ul></div>
       </div>
     </section>
 
     <section class="faq reveal" id="faq" aria-label="Questions">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/home.jpg);--p1:158 151 144;--p2:76 114 153;--p3:158 151 144"></div>
-      <p class="k">Questions</p>
-      <h2>Good to know</h2>
-      <details data-q="free"><summary>Is Rook free?</summary><p>Yes. Saving, your library, albums and playing your saves are free for good. Free also includes 5 full breakdowns and 5 Ask questions a month, and every other save still gets a quick summary so you can find it later.</p><p>Rook Pro is where Rook really opens up. Every save gets the full breakdown: recipe cards with a shopping list, workouts with sets and reps, every stop on a trip mapped, and long videos broken down in full, plus 60 Ask questions a month. Try it free for 2 weeks. Fair use applies.</p></details>
+      <h2>Questions</h2>
+      <details data-q="free"><summary>Is Rook free?</summary><p>Yes. Saving, your library, albums and playing your saves are free for good. Free also includes 5 full breakdowns and 5 Ask questions a month, and every other save still gets a quick summary so you can find it later.</p><p>Rook Pro is for people who save a lot. You get full breakdowns on everything you save, with recipe cards, steps and timestamps, long videos broken down in full, and 60 Ask questions a month. You can try it free first. Fair use applies.</p></details>
       <details data-q="notify"><summary>Will Rook spam me with notifications?</summary><p>No. Reminders you set go off when you asked. Rook only offers a reminder when a save has a real date, like an event or a last day, and never sets one without asking. Extras like the morning pick or a nudge when you're near a spot you saved stay off until you turn them on, and it's one a day at most.</p></details>
       <details data-q="videos"><summary>Does Rook download or repost videos?</summary><p>No. Rook never stores the video. Your saves play from the original post, with the creator credited and a link back to it.</p></details>
       <details data-q="data"><summary>What happens to my data?</summary><p>Your saves are private to you, we never sell your data, and you can delete your account and everything in it at any time. The details are in our <a href="privacy.html">privacy policy</a>.</p></details>
       <details data-q="when"><summary>When do I get in?</summary><p>We're sending invites in waves, in the order people joined. After you join you get a link: every friend who signs up with it moves you up 25 spots. The first 10 people on the list get their first month of Rook Pro free, and the first 25 get the iPhone beta before launch, through Apple's TestFlight app.</p></details>
     </section>
 
-    <section class="again">
-      <div class="wash" aria-hidden="true" style="--w:url(img/glow/kettlebell.jpg);--p1:156 158 151;--p2:153 99 76;--p3:76 109 153"></div>
-      <h2>Want to try it <em>before launch?</em></h2>
+    <section class="again reveal">
+      <div class="backdrop ask" aria-hidden="true"></div>
+      <h2>Want to try it before launch?</h2>
       <p class="sub">The first 10 on the list get a month of Rook Pro free, and the first 25 try Rook on their iPhone before launch. After that, invites go out in waves, in the order people joined.</p>
       <a class="cta" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.querySelector('#join input[type=email]').focus({preventScroll:true})},500)">Get early access</a>
     </section>
@@ -517,7 +856,7 @@
           seenBy.unobserve(entry.target);
         });
       }, { threshold: 0.4 });
-      [[".reel", "reel"], [".results", "stat"], [".wrapd", "topics"], [".gets", "cards"], [".trio", "phones"], [".pro", "pro"], [".faq", "faq"], [".again", "final_cta"]].forEach(function (pair) {
+      [[".results", "stat"], [".trio", "phones"], [".remind", "reminders"], [".pro", "pro"], [".faq", "faq"], [".again", "final_cta"]].forEach(function (pair) {
         var el = document.querySelector(pair[0]);
         if (el) { el.setAttribute("data-seen", pair[1]); seenBy.observe(el); }
       });
@@ -534,6 +873,86 @@
     [form.email].forEach(function (field) {
       field.addEventListener("focus", function () { if (!focused) { focused = true; track("focus"); } });
     });
+
+    // The example breakdowns: pick an example, switch its tabs, tick a line, tap a step to "jump" the video.
+    document.querySelectorAll(".chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c === chip); });
+        if (banner) banner.classList.remove("in");
+        track("chip", chip.getAttribute("data-show"));
+        document.querySelectorAll(".app").forEach(function (app) {
+          app.hidden = app.getAttribute("data-example") !== chip.getAttribute("data-show");
+          settle(app);
+        });
+      });
+    });
+    document.querySelectorAll(".app").forEach(function (app) {
+      var tabs = app.querySelectorAll(".tab");
+      var seek = app.querySelector(".seek");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          track("tab", app.getAttribute("data-example") + ":" + tab.textContent.trim());
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.classList.toggle("on", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          app.querySelectorAll(".pane").forEach(function (pane) {
+            pane.hidden = pane.getAttribute("data-pane") !== tab.getAttribute("data-tab");
+          });
+        });
+      });
+      app.querySelectorAll(".group:not(.plain) li").forEach(function (li) {
+        li.addEventListener("click", function () { li.classList.toggle("done"); track("tick", app.getAttribute("data-example")); });
+      });
+      var steps = app.querySelectorAll(".nsteps li, .secs li");
+      steps.forEach(function (li) {
+        li.addEventListener("click", function () {
+          steps.forEach(function (other) { other.classList.toggle("now", other === li); });
+          track("step", app.getAttribute("data-example"));
+          seek.textContent = "▶ " + li.getAttribute("data-t");
+          seek.hidden = false;
+        });
+      });
+    });
+
+    // Remind me in the demo: the button shows the reminder and a notification drops in like it would on the day.
+    var REMIND = {
+      recipe: ["Tonight", "Weeknight Beef Pho", "Dinner tonight? 40 minutes, list is ready."],
+      places: ["Saturday", "A Perfect Day in Roma Norte", "Free Saturday? Start with coffee in the courtyard."],
+      workout: ["Tomorrow", "Full Body Kettlebell Complex", "20 minutes before work?"],
+      event: ["Thursday", "Seafood Tower Thursdays", "Last one is tonight at 6 PM. Book a table?"],
+      explainer: ["Sunday", "How Webb Sees the First Galaxies", "12 minutes for your Sunday coffee."]
+    };
+    var banner = document.getElementById("banner"), bannerTimer;
+    function showBanner(what, why) {
+      document.getElementById("bwhat").textContent = what;
+      document.getElementById("bwhy").textContent = why;
+      banner.classList.remove("in");
+      void banner.offsetWidth;
+      banner.classList.add("in");
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(function () { banner.classList.remove("in"); }, 3800);
+    }
+    document.querySelectorAll(".app[data-example]").forEach(function (app) {
+      var rem = app.querySelector(".rem"), copy = REMIND[app.getAttribute("data-example")];
+      if (!rem || !copy) return;
+      var label = rem.lastChild, original = label.textContent;
+      rem.setAttribute("role", "button");
+      rem.addEventListener("click", function () {
+        var set = rem.classList.toggle("set");
+        label.textContent = set ? " " + copy[0] : original;
+        track("remind", app.getAttribute("data-example"));
+        if (set) showBanner(copy[1], copy[2]);
+        else banner.classList.remove("in");
+      });
+    });
+    // Pulsing cues on what's tappable, until the visitor taps something in the phone.
+    var stage = document.querySelector(".stage");
+    if (stage) {
+      stage.classList.add("cue");
+      stage.querySelector(".screen").addEventListener("click", function () { stage.classList.remove("cue"); }, true);
+    }
 
     // The phone screens are drawn at iPhone size (390 wide) and scaled to fit the frame.
     function fit() {
@@ -553,6 +972,27 @@
       var observer = new ResizeObserver(function () { fit(); });
       document.querySelectorAll(".screen").forEach(function (screen) { observer.observe(screen); });
     }
+    // Each example opens scrolled to its breakdown, like the app's post page after a small scroll.
+    function settle(app) {
+      if (app.hidden || app.getAttribute("data-settled")) return;
+      var ui = app.querySelector(".ui");
+      var who = ui.querySelector(".who");
+      if (!who) return;
+      var scale = ui.getBoundingClientRect().width / 390;
+      ui.scrollTop += (who.getBoundingClientRect().top - ui.getBoundingClientRect().top) / scale - 250;
+      app.setAttribute("data-settled", "1");
+    }
+    document.querySelectorAll(".app").forEach(settle);
+
+    // A demo.mp4 next to the page becomes the first example once it can play.
+    var demo = document.querySelector(".demo video");
+    var demoChip = document.querySelector('.chip[data-show="demo"]');
+    if (demo && demoChip) {
+      demo.addEventListener("loadeddata", function () { demoChip.hidden = false; demoChip.click(); demo.play().catch(function () {}); });
+      demo.addEventListener("error", function () { demo.remove(); });
+      demoChip.addEventListener("click", function () { demo.play().catch(function () {}); });
+    }
+
     // The waitlist count shows once the list is big enough to be worth saying.
     fetch(ENDPOINT).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       if (!data || !data.count) return;
@@ -581,7 +1021,7 @@
           theme: "dark",
           callback: function (token) {
             botToken = token;
-            if (waitingForCheck) { waitingForCheck = false; clearTimeout(window.rookStall); form.requestSubmit(); }
+            if (waitingForCheck) { waitingForCheck = false; form.requestSubmit(); }
           },
           "expired-callback": function () { botToken = ""; },
           "error-callback": function () { botToken = ""; }
@@ -601,15 +1041,7 @@
       event.preventDefault();
       var email = form.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("That email doesn't look right.", "err"); track("error", "email"); return; }
-      if (TURNSTILE_SITE_KEY && !botToken) {
-        waitingForCheck = true; say("One moment…");
-        // The bot check can stall (in-app browsers, blocked scripts): after 8 seconds, say what to do instead of spinning.
-        clearTimeout(window.rookStall);
-        window.rookStall = setTimeout(function () {
-          if (waitingForCheck && !botToken) say("Still checking. Tap Get early access again, or open withrook.app in Safari.", "err");
-        }, 8000);
-        return;
-      }
+      if (TURNSTILE_SITE_KEY && !botToken) { waitingForCheck = true; say("One moment…"); return; }
       button.disabled = true; say("Adding you…");
       track("submit"); flush();
       fetch(ENDPOINT, {
@@ -677,65 +1109,6 @@
       form.hidden = true;
       note.hidden = true;
     }
-  })();
-</script>
-<script>
-  // Sticky sign-up pill on phones, and the word-by-word heading reveal.
-  (function () {
-    var sticky = document.getElementById("sticky");
-    var form = document.getElementById("join"), again = document.querySelector(".again");
-    if (sticky && form && window.IntersectionObserver) {
-      var formShowing = true, againShowing = false;
-      function update() {
-        var joined = form.querySelector("button").textContent === "You're in" || form.hidden;
-        var on = !formShowing && !againShowing && !joined;
-        sticky.classList.toggle("on", on);
-        sticky.setAttribute("aria-hidden", on ? "false" : "true");
-        sticky.tabIndex = on ? 0 : -1;
-      }
-      new IntersectionObserver(function (e) { formShowing = e[0].isIntersecting; update(); }).observe(form);
-      if (again) new IntersectionObserver(function (e) { againShowing = e[0].isIntersecting; update(); }).observe(again);
-      sticky.addEventListener("click", function (event) {
-        event.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        setTimeout(function () { form.querySelector("input[type=email]").focus({ preventScroll: true }); }, 500);
-      });
-    }
-    // How it works on phones: the section glow cross-fades to the screenshot you've swiped to.
-    var trio = document.querySelector(".how .trio"), washes = document.querySelectorAll(".how .wash");
-    if (trio && washes.length && window.IntersectionObserver) {
-      var figs = trio.querySelectorAll("figure");
-      var follow = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting || trio.scrollWidth <= trio.clientWidth) return;
-          var i = Array.prototype.indexOf.call(figs, e.target);
-          washes.forEach(function (w) { w.classList.toggle("on", +w.getAttribute("data-step") === i); });
-        });
-      }, { root: trio, threshold: 0.6 });
-      figs.forEach(function (f) { follow.observe(f); });
-    }
-    if (!window.IntersectionObserver || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var heads = document.querySelectorAll("h1, h2, .big, .bigsub");
-    heads.forEach(function (h) {
-      var i = 0, walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach(function (node) {
-        var frag = document.createDocumentFragment();
-        node.textContent.split(/(\s+)/).forEach(function (part) {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-          var w = document.createElement("span");
-          w.className = "w"; w.style.setProperty("--i", i++); w.textContent = part;
-          frag.appendChild(w);
-        });
-        node.parentNode.replaceChild(frag, node);
-      });
-    });
-    document.documentElement.classList.add("rv");
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } });
-    }, { threshold: 0.3 });
-    heads.forEach(function (h) { seen.observe(h); });
   })();
 </script>
 </body>
