@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rook · The videos you save, actually used</title>
-<meta name="description" content="Share a TikTok, Reel or YouTube video to Rook. It turns it into steps, lists and key points, files it for you, and brings it back when you need it.">
+<meta name="description" content="Share any TikTok, Reel or YouTube video to Rook. It pulls out the recipe, the workout or the address, and brings it back on the day you need it.">
 <meta name="theme-color" content="#0A0908">
 <meta property="og:title" content="Rook · The videos you save, actually used">
 <meta property="og:description" content="Rook turns the videos you save into steps, lists and key points, and brings them back when you need them. Join the list and get in early.">
@@ -147,6 +147,7 @@
   .wrapd { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: start; padding: var(--sec) 0 0; }
   .rows { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 26px; max-width: 480px; }
   .rows li { display: flex; gap: 14px; align-items: center; }
+  .rows .rt span { font-size: 22px; }
   .rows li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
   .stk { position: relative; width: 30px; height: 53px; flex: none; }
   .stk i { position: absolute; inset: 0; border-radius: 6px; }
@@ -158,7 +159,8 @@
   .bar { display: block; height: 3px; border-radius: 2px; background: rgba(244,239,234,0.08); }
   .bar i.leadbar { background: linear-gradient(90deg, #FF4A3A, #FF7A4C, #FFB07A); box-shadow: 0 0 6px rgba(255,90,60,0.7); }
   .bar i { display: block; height: 100%; border-radius: 3px; }
-  .rs { font-size: 14px; color: var(--faint); }
+  .rs { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+  .rows .bar i:not(.leadbar) { background: rgba(244,239,234,0.14); }
   .albums { padding-top: 6px; }
   .decks { display: flex; justify-content: center; gap: 26px; padding: 18px 0 34px; }
   .dk { position: relative; width: 92px; height: 164px; }
@@ -170,6 +172,9 @@
     background: rgba(40,36,33,0.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 0.5px solid rgba(255,255,255,0.22); }
   .pill b { font-size: 13px; font-weight: 600; } .pill span { font-size: 12px; color: var(--muted); }
   .callout { margin-top: 18px; }
+  /* Plan decks: name over count, so three pills never run into each other on a phone. */
+  .decks .pill { flex-direction: column; gap: 1px; padding: 6px 12px; border-radius: 14px; bottom: -26px; }
+  .decks { padding-bottom: 44px; }
 
   /* What you get */
   .gets { padding: var(--sec) 0 0; }
@@ -292,7 +297,7 @@
       <div class="copy">
         <p class="k">Your saved posts</p>
         <h1>The videos you save, <em>actually used.</em></h1>
-        <p class="lead">Share a TikTok, Reel or YouTube video to Rook. You get the recipe, the workout or the address laid out and ready, and Rook brings it back the day you need it.</p>
+        <p class="lead">Share any TikTok, Reel or YouTube video to Rook. It pulls out the recipe, the workout or the address, and brings it back on the day you need it.</p>
         <form id="join" novalidate>
           <input type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required aria-label="Email">
           <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -316,11 +321,11 @@
       <div class="wash" data-step="1" aria-hidden="true" style="--w:url(img/glow/albums.jpg);--p1:158 152 147;--p2:153 87 57;--p3:158 152 147"></div>
       <div class="wash" data-step="2" aria-hidden="true" style="--w:url(img/glow/ask.jpg);--p1:76 115 153;--p2:152 157 158;--p3:153 76 86"></div>
             <p class="k">How it works</p>
-      <h2>From a save to something you use</h2>
+      <h2>What happens when you share to Rook</h2>
             <div class="trio">
-      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(201,120,59,0.85);--g2:rgba(58,121,232,0.54)"><div class="screen"><div class="app shotapp"><img class="shot sharefit" src="img/screens/share-full.jpg" alt="The share sheet on a saved video, with Rook in the apps row" width="660" height="1327"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">1</span><h3>Share it to Rook</h3><p>Tap Share on any TikTok, Reel or YouTube video and pick Rook.</p></figcaption></figure>
-      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(205,88,44,0.85);--g2:rgba(180,106,47,0.61)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/albums-full.jpg" alt="Rook Albums: live deals, and albums like Travel, Recipes, Restaurants and Music filled on their own" width="660" height="1434"></div></div></div><figcaption><span class="step">2</span><h3>It organizes itself</h3><p>Saves sort into albums like Travel and Recipes on their own, and codes and dates get pulled out for you.</p></figcaption></figure>
-      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(52,96,113,0.9);--g2:rgba(137,92,103,0.71)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/ask-full.jpg" alt="Rook Ask: asked what to watch tonight, it answers from saved posts, with where each one is streaming" width="660" height="1434"></div></div></div><figcaption><span class="step">3</span><h3>Ask your saves</h3><p>Plan a night out from your saved spots, build a shopping list, or find that one video.</p></figcaption></figure>
+      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(201,120,59,0.85);--g2:rgba(58,121,232,0.54)"><div class="screen"><div class="app shotapp"><img class="shot sharefit" src="img/screens/share-full.jpg" alt="The share sheet on a saved video, with Rook in the apps row" width="660" height="1327"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">1</span><h3>Share it to Rook</h3><p>Tap Share on any TikTok, Reel or YouTube video, then tap Rook. That&rsquo;s all you do.</p></figcaption></figure>
+      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(205,88,44,0.85);--g2:rgba(180,106,47,0.61)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/albums-full.jpg" alt="Rook Albums: live deals, and albums like Travel, Recipes, Restaurants and Music filled on their own" width="660" height="1434"></div></div></div><figcaption><span class="step">2</span><h3>It sorts itself</h3><p>Rook files it into albums like Recipes and Travel, and pulls out the dates, codes and addresses.</p></figcaption></figure>
+      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(52,96,113,0.9);--g2:rgba(137,92,103,0.71)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/ask-full.jpg" alt="Rook Ask: asked what to watch tonight, it answers from saved posts, with where each one is streaming" width="660" height="1434"></div></div></div><figcaption><span class="step">3</span><h3>Ask anything about your saves</h3><p>What can I cook tonight? Where should we eat Saturday? Rook answers from what you&rsquo;ve saved.</p></figcaption></figure>
       </div>
       <p class="swipehint" aria-hidden="true">Swipe for the next step</p>
     </section>
@@ -343,41 +348,41 @@
     <section class="results">
       <p class="big"><em>1 in 3</em></p>
       <p class="bigsub">people who save recipes on social media actually make them.<sup>*</sup></p>
-      <p class="sub">Everyone else&rsquo;s saves pile up in a folder nobody opens. Rook takes the doom out of doomscrolling: the recipe is there when you cook, the caf&eacute; when you walk past, the workout when you hit the gym.</p>
+      <p class="sub">The rest sit in a saved folder nobody opens. Rook takes the doom out of doomscrolling: the recipe shows up when you cook, the caf&eacute; when you&rsquo;re nearby, the workout when you get to the gym.</p>
     </section>
 
-    <section class="wrapd" aria-label="An example library">
+    <section class="wrapd" aria-label="Rook brings your saves back">
       <div>
-        <p class="k">What 87 saves look like in Rook</p>
-        <h2>Sorted the second you share them</h2>
+        <p class="k">Rook brings them back</p>
+        <h2>The right save on the right day</h2>
         <ul class="rows">
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i></span><div><p class="rt"><b>Recipes</b><span class="lead1">34</span></p><span class="bar"><i class="leadbar" style="width:100%"></i></span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i></span><div><p class="rt"><b>Workouts</b><span>20</span></p><span class="bar"><i style="width:59%;background:rgba(244,239,234,0.7)"></i></span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/tower.jpg)"></i><i style="background-image:url(img/cafe.jpg)"></i></span><div><p class="rt"><b>Places to eat</b><span>14</span></p><span class="bar"><i style="width:41%;background:rgba(244,239,234,0.5)"></i></span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i></span><div><p class="rt"><b>Trips</b><span>9</span></p><span class="bar"><i style="width:26%;background:rgba(244,239,234,0.38)"></i></span></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pasta.jpg)"></i></span><div><p class="rt"><b>Lemon pasta</b><span class="lead1">Tonight</span></p><p class="rs">Saved in June. Your dinner reminder is at 5.</p><span class="bar"><i class="leadbar" style="width:100%"></i></span></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/cafe.jpg)"></i><i style="background-image:url(img/tower.jpg)"></i></span><div><p class="rt"><b>Seafood towers</b><span>Thu</span></p><p class="rs">Only on Thursdays, so you hear about it that afternoon.</p><span class="bar"><i style="width:100%"></i></span></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i></span><div><p class="rt"><b>Leg day</b><span>Sat</span></p><p class="rs">The 20 minute workout, with every set and rep.</p><span class="bar"><i style="width:100%"></i></span></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i></span><div><p class="rt"><b>Tulum</b><span>Mar 14</span></p><p class="rs">Every spot you saved for the trip, on one map.</p><span class="bar"><i style="width:100%"></i></span></div></li>
         </ul>
       </div>
       <div class="albums">
-        <p class="k">Albums Rook makes on its own</p>
+        <p class="k">Or just ask, and Rook plans it</p>
         <div class="decks">
-        <div class="dk"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i><i style="background-image:url(img/pasta.jpg)"></i><span class="pill"><b>Pasta night</b><span>12</span></span></div>
-        <div class="dk"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/tower.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i><span class="pill"><b>Leg day</b><span>9</span></span></div>
-        <div class="dk"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i><i style="background-image:url(img/cafe.jpg)"></i><span class="pill"><b>CDMX</b><span>7</span></span></div>
+        <div class="dk"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/tower.jpg)"></i><i style="background-image:url(img/cafe.jpg)"></i><span class="pill"><b>Saturday out</b><span>4 stops</span></span></div>
+        <div class="dk"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i><i style="background-image:url(img/pasta.jpg)"></i><span class="pill"><b>This week</b><span>5 dinners</span></span></div>
+        <div class="dk"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/sneakers.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i><span class="pill"><b>Gym plan</b><span>3 days</span></span></div>
         </div>
       </div>
     </section>
 
     <section data-wash class="gets" aria-label="What you get">
       <div class="wash" aria-hidden="true" style="--w:url(img/glow/sneakers.jpg);--p1:153 44 38;--p2:54 153 144;--p3:99 153 118"></div>
-      <p class="k">What you get from each one</p>
+      <p class="k">What Rook pulls from each save</p>
       <h2>Every save, ready to use</h2>
       <div class="gcards">
-        <div class="gcard"><span class="cv" style="background-image:url(img/pho.jpg)"></span><div><span class="t">Recipe</span><b>Weeknight beef pho</b><span class="g">Ingredients, steps and a shopping list.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/kettlebell.jpg)"></span><div><span class="t">Workout</span><b>Kettlebell full body, 20 min</b><span class="g">Every move with sets and reps.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/cafe.jpg)"></span><div><span class="t">Place</span><b>A café you saved in March</b><span class="g">Where it is, what to order, and a nudge when you walk by.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/tower.jpg)"></span><div><span class="t">Event</span><b>Seafood tower Thursdays</b><span class="g">The date, a reminder before it ends, and tickets.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/space.jpg)"></span><div><span class="t">Show</span><b>The sci-fi series a friend swore by</b><span class="g">Where it&rsquo;s streaming, and the date the new season drops.</span></div></div>
-        <div class="gcard"><span class="cv" style="background-image:url(img/concert.jpg)"></span><div><span class="t">Music</span><b>That song from the festival clip</b><span class="g">The artist and track named, so you can find it when you want it.</span></div></div>
+        <div class="gcard"><span class="cv" style="background-image:url(img/pho.jpg)"></span><div><span class="t">Recipe</span><b>Weeknight beef pho</b><span class="g">11 ingredients, 6 steps, and a shopping list you can tick off.</span></div></div>
+        <div class="gcard"><span class="cv" style="background-image:url(img/kettlebell.jpg)"></span><div><span class="t">Workout</span><b>Kettlebell full body, 20 min</b><span class="g">5 moves, 3 rounds, and the reps for each one.</span></div></div>
+        <div class="gcard"><span class="cv" style="background-image:url(img/cafe.jpg)"></span><div><span class="t">Place</span><b>Panader&iacute;a Rosetta, Roma Norte</b><span class="g">The address, the guava roll everyone orders, and a nudge when you&rsquo;re close.</span></div></div>
+        <div class="gcard"><span class="cv" style="background-image:url(img/tower.jpg)"></span><div><span class="t">Event</span><b>Seafood tower Thursdays</b><span class="g">Thursdays from 5 to 8, with a reminder that afternoon.</span></div></div>
+        <div class="gcard"><span class="cv" style="background-image:url(img/space.jpg)"></span><div><span class="t">Show</span><b>Severance, season 2</b><span class="g">Streaming on Apple TV, and a heads-up when season 3 drops.</span></div></div>
+        <div class="gcard"><span class="cv" style="background-image:url(img/concert.jpg)"></span><div><span class="t">Music</span><b>Fred again.. at Coachella</b><span class="g">The track from the clip, named: Delilah (pull me out of this).</span></div></div>
       </div>
     </section>
 
