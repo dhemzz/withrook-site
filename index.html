@@ -47,6 +47,8 @@
   #lava { position: fixed; z-index: 0; inset: -40px; width: calc(100% + 80px); height: calc(100lvh + 80px); pointer-events: none; filter: blur(9px); opacity: 0.72; }
   @media (min-width: 700px) { #lava { filter: blur(14px); } }
   /* Film grain like the concert reel, on the background only (type stays clean above it). Static, so it never flickers. */
+  #lava, #grain { transition: opacity 0.9s ease; }
+  body.calm #lava, body.calm #grain { opacity: 0; }
   #grain { position: fixed; z-index: 0; inset: 0; pointer-events: none; background: url(img/grain.png); background-size: 160px; opacity: 0.09; mix-blend-mode: overlay; }
   .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: 0; }
@@ -94,7 +96,7 @@
   .count { margin: 8px 0 0 6px; font-size: 14px; color: var(--muted); }
   .count b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
   .share { margin: 14px 0 0; padding: 16px; border-radius: 20px; background: var(--glass); border: 0.5px solid var(--edge); max-width: 440px; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-  .share .spot { margin: 0 0 4px; font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1.1; color: var(--text); }
+  .share .spot { margin: 0 0 4px; font-weight: 500; font-size: 24px; line-height: 1.1; color: var(--text); }
   .share p { margin: 0 0 12px; color: var(--muted); font-size: 15px; line-height: 1.5; }
   .share .row { display: flex; gap: 8px; }
   .share code { flex: 1; min-width: 0; display: flex; align-items: center; padding: 0 14px; height: 44px; border-radius: 22px; background: rgba(0,0,0,0.35); border: 0.5px solid var(--edge); font: 500 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); overflow: hidden; white-space: nowrap; }
@@ -129,7 +131,7 @@
   .stk i:first-child { transform: rotate(-7deg) translateX(-4px); transform-origin: bottom; filter: brightness(0.6); }
   .rt { margin: 0; display: flex; justify-content: space-between; align-items: baseline; }
   .rt b { font-size: 17px; font-weight: 500; }
-  .rt span { font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 0.8; color: var(--text); }
+  .rt span { font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text); }
   .rt span.lead1 { color: var(--accent); }
   .bar { display: block; height: 5px; border-radius: 3px; background: rgba(244,239,234,0.08); }
   .bar i { display: block; height: 100%; border-radius: 3px; }
@@ -157,13 +159,13 @@
   .gcard .g { font-size: 15px; line-height: 1.4; color: var(--muted); }
 
   /* How it works: the real app screens, each with the glow the app puts behind a post. */
-  .how { padding: var(--sec) 0 0; }
+  .how { padding: 24px 0 var(--sec); }
   .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
   .trio figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; min-width: 0; }
   .trio figcaption { align-self: stretch; }
   .trio h3 { margin: 2px 0 6px; font-size: 21px; font-weight: 400; letter-spacing: -0.015em; }
   .trio figcaption p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
-  .step { display: inline-grid; place-items: center; width: 30px; height: 30px; margin: 0 0 10px; border-radius: 50%; font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--accent); background: rgba(255,106,92,0.12); }
+  .step { display: inline-grid; place-items: center; width: 30px; height: 30px; margin: 0 0 10px; border-radius: 50%; font-size: 15px; font-weight: 600; color: var(--accent); background: rgba(255,106,92,0.12); }
   .phone { position: relative; width: min(240px, 70vw); border-radius: 38px; padding: 8px; background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03)); border: 0.5px solid var(--edge); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
   .screen { position: relative; isolation: isolate; transform: translateZ(0); -webkit-mask-image: -webkit-radial-gradient(white, black); width: 100%; aspect-ratio: 660 / 1434; border-radius: 31px; overflow: hidden; background: #000; }
   .app { position: absolute; inset: 0; overflow: hidden; background: #0A0908; }
@@ -188,7 +190,7 @@
   .plan .tag { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
   .plan.pro2 .tag { color: var(--accent); }
   .plan h3 { margin: 0 0 18px; font-size: 34px; letter-spacing: -0.02em; }
-  .plan h3 em { font-size: 1.15em; }
+  .plan h3 .pro-word { color: var(--accent); }
   .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .plan li { display: flex; gap: 10px; font-size: 16.5px; line-height: 1.45; color: rgba(244,239,234,0.86); }
   .plan li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: rgba(244,239,234,0.4); }
@@ -287,10 +289,21 @@
       </figure>
     </section>
 
+    <section class="how" aria-label="How Rook works">
+            <p class="k">How it works</p>
+      <h2>From a save to something you use</h2>
+            <div class="trio">
+      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(201,120,59,0.85);--g2:rgba(58,121,232,0.54)"><div class="screen"><div class="app shotapp"><img class="shot sharefit" src="img/screens/share.jpg" alt="The share sheet on a saved video, with Rook in the apps row" width="660" height="1232"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">1</span><h3>Share it to Rook</h3><p>Tap Share on any TikTok, Reel or YouTube video and pick Rook.</p></figcaption></figure>
+      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(205,88,44,0.85);--g2:rgba(180,106,47,0.61)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/albums.jpg" alt="Rook Albums: live deals, and albums like Travel, Recipes, Restaurants and Music filled on their own" width="660" height="1434"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">2</span><h3>It organizes itself</h3><p>Saves sort into albums like Travel and Recipes on their own, and codes and dates get pulled out for you.</p></figcaption></figure>
+      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(52,96,113,0.9);--g2:rgba(137,92,103,0.71)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/ask.jpg" alt="Rook Ask: asked what to watch tonight, it answers from saved posts, with where each one is streaming" width="660" height="1434"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">3</span><h3>Ask your saves</h3><p>Plan a night out from your saved spots, build a shopping list, or find that one video.</p></figcaption></figure>
+      </div>
+      <p class="swipehint" aria-hidden="true">Swipe for the next step</p>
+    </section>
+
     <section class="mos" aria-hidden="true">
         <i style="background-image:url(img/pasta.jpg)"></i>
         <i style="background-image:url(img/cafe.jpg)"></i>
-        <i style="background-image:url(img/makeup.jpg)"></i>
+        <i style="background-image:url(img/sneakers.jpg)"></i>
         <i style="background-image:url(img/kettlebell.jpg)"></i>
         <i style="background-image:url(img/beach.jpg)"></i>
         <i style="background-image:url(img/concert.jpg)"></i>
@@ -311,7 +324,7 @@
     <section class="wrapd" aria-label="An example library">
       <div>
         <p class="k">What 87 saves look like in Rook</p>
-        <h2>Sorted the second <em>you share them</em></h2>
+        <h2>Sorted the second you share them</h2>
         <ul class="rows">
         <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i></span><div><p class="rt"><b>Recipes</b><span class="lead1">34</span></p><span class="bar"><i style="width:100%;background:var(--accent)"></i></span></div></li>
         <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i></span><div><p class="rt"><b>Workouts</b><span>20</span></p><span class="bar"><i style="width:59%;background:rgba(244,239,234,0.7)"></i></span></div></li>
@@ -332,7 +345,7 @@
 
     <section class="gets" aria-label="What you get">
       <p class="k">What you get from each one</p>
-      <h2>Every save, <em>ready to use</em></h2>
+      <h2>Every save, ready to use</h2>
       <div class="gcards">
         <div class="gcard"><span class="cv" style="background-image:url(img/pho.jpg)"></span><div><span class="t">Recipe</span><b>Weeknight beef pho</b><span class="g">Ingredients, steps and a shopping list.</span></div></div>
         <div class="gcard"><span class="cv" style="background-image:url(img/kettlebell.jpg)"></span><div><span class="t">Workout</span><b>Kettlebell full body, 20 min</b><span class="g">Every move with sets and reps.</span></div></div>
@@ -341,30 +354,20 @@
       </div>
     </section>
 
-    <section class="how" aria-label="How Rook works">
-            <p class="k">How it works</p>
-      <h2>From a save to <em>something you use</em></h2>
-            <div class="trio">
-      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(201,120,59,0.85);--g2:rgba(58,121,232,0.54)"><div class="screen"><div class="app shotapp"><img class="shot sharefit" src="img/screens/share.jpg" alt="The share sheet on a saved video, with Rook in the apps row" width="660" height="1232"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">1</span><h3>Share it to Rook</h3><p>Tap Share on any TikTok, Reel or YouTube video and pick Rook.</p></figcaption></figure>
-      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(205,88,44,0.85);--g2:rgba(180,106,47,0.61)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/albums.jpg" alt="Rook Albums: live deals, and albums like Travel, Recipes, Restaurants and Music filled on their own" width="660" height="1434"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">2</span><h3>It organizes itself</h3><p>Saves sort into albums like Travel and Recipes on their own, and codes and dates get pulled out for you.</p></figcaption></figure>
-      <figure class="reveal"><div class="phone mini glowphone" style="--g1:rgba(52,96,113,0.9);--g2:rgba(137,92,103,0.71)"><div class="screen"><div class="app shotapp"><img class="shot" src="img/screens/ask.jpg" alt="Rook Ask: asked what to watch tonight, it answers from saved posts, with where each one is streaming" width="660" height="1434"><div class="ui still shotbar" aria-hidden="true"><div class="sb"><b>9:41</b><span><svg viewBox="0 0 20 12" width="19" height="12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.4" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.8" y="3" width="3.2" height="9" rx="1"/><rect x="16.2" y="0" width="3.2" height="12" rx="1"/></svg><svg viewBox="0 0 18 13" width="17" height="12" fill="currentColor" aria-hidden="true"><path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4C14.9 1.4 12 .2 9 .2S3.1 1.4.9 3.5l1.3 1.4C4 3.2 6.4 2.2 9 2.2zm0 4c1.5 0 2.9.6 4 1.5l1.3-1.4A7.9 7.9 0 0 0 9 4.2c-2 0-3.9.8-5.3 2.1L5 7.7c1.1-.9 2.5-1.5 4-1.5zm0 4c.6 0 1.1.2 1.5.6L9 12.4l-1.5-1.6c.4-.4.9-.6 1.5-.6z"/></svg><i class="batt"><i></i></i></span></div></div></div></div></div><figcaption><span class="step">3</span><h3>Ask your saves</h3><p>Plan a night out from your saved spots, build a shopping list, or find that one video.</p></figcaption></figure>
-      </div>
-      <p class="swipehint" aria-hidden="true">Swipe for the next step</p>
-    </section>
 
     <section class="pro" id="pro" aria-label="Rook Pro">
       <p class="k">Rook Pro</p>
-      <h2>Get the most out of <em>every save</em></h2>
+      <h2>Get the most out of every save</h2>
       <p class="sub">Rook Pro breaks down everything you save, in full. Recipes come with a shopping list, workouts with every set and rep, trips with every stop mapped, and Ask can plan your week from all of it.</p>
       <div class="plans">
-        <div class="plan pro2"><p class="tag">Try it free for 2 weeks</p><h3>Rook <em>Pro</em></h3><ul><li>Full breakdowns on everything you save</li><li>Recipe cards with a shopping list, steps and timestamps</li><li>Long videos broken down in full</li><li>60 Ask questions a month</li></ul></div>
+        <div class="plan pro2"><p class="tag">Try it free for 2 weeks</p><h3>Rook <span class="pro-word">Pro</span></h3><ul><li>Full breakdowns on everything you save</li><li>Recipe cards with a shopping list, steps and timestamps</li><li>Long videos broken down in full</li><li>60 Ask questions a month</li></ul></div>
         <div class="plan"><p class="tag">Free</p><h3>Rook</h3><ul><li>Save from TikTok, Instagram and YouTube</li><li>Your Library, albums and reminders</li><li>5 full breakdowns and 5 Ask questions a month</li></ul></div>
       </div>
     </section>
 
     <section class="faq reveal" id="faq" aria-label="Questions">
       <p class="k">Questions</p>
-      <h2>Good to <em>know</em></h2>
+      <h2>Good to know</h2>
       <details data-q="free"><summary>Is Rook free?</summary><p>Yes. Saving, your library, albums and playing your saves are free for good. Free also includes 5 full breakdowns and 5 Ask questions a month, and every other save still gets a quick summary so you can find it later.</p><p>Rook Pro is where Rook really opens up. Every save gets the full breakdown: recipe cards with a shopping list, workouts with sets and reps, every stop on a trip mapped, and long videos broken down in full, plus 60 Ask questions a month. Try it free for 2 weeks. Fair use applies.</p></details>
       <details data-q="notify"><summary>Will Rook spam me with notifications?</summary><p>No. Reminders you set go off when you asked. Rook only offers a reminder when a save has a real date, like an event or a last day, and never sets one without asking. Extras like the morning pick or a nudge when you're near a spot you saved stay off until you turn them on, and it's one a day at most.</p></details>
       <details data-q="videos"><summary>Does Rook download or repost videos?</summary><p>No. Rook never stores the video. Your saves play from the original post, with the creator credited and a link back to it.</p></details>
@@ -681,8 +684,8 @@
           }
           if (al <= 0) { d[o] = 0; d[o + 1] = 0; d[o + 2] = 0; d[o + 3] = 0; o += 4; continue; }
           var n2 = fbm(u * 3.2 + w2 * 1.5, v * 5 - t * .8, t * .9 + 20), e = sst(.02, .4, f), hh = Math.min(1, Math.max(0, sst(.3, .85, f) + (n2 - .5) * 1.1 * e)), k = sst(.75, 1.05, f);
-          var r = 95 + (255 - 95) * e, gg = 18 + (72 - 18) * e, b = 135 + (54 - 135) * e;
-          r += (255 - r) * hh * .45; gg += (130 - gg) * hh * .45; b += (40 - b) * hh * .45; r += (255 - r) * k * .5; gg += (190 - gg) * k * .5; b += (120 - b) * k * .5;
+          var r = 120 + (255 - 120) * e, gg = 26 + (92 - 26) * e, b = 8 + (24 - 8) * e; // ember -> flame (was violet -> coral)
+          r += (255 - r) * hh * .45; gg += (150 - gg) * hh * .45; b += (30 - b) * hh * .45; r += (255 - r) * k * .5; gg += (196 - gg) * k * .5; b += (90 - b) * k * .5;
           d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255 * al * .88; o += 4;
         }
       }
@@ -702,6 +705,15 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function () { var w = LW, h = LH; size(); if (still || w !== LW || h !== LH) lava((performance.now() - t0) / 1000 + 3); }, 150);
     });
+    if (window.IntersectionObserver) {
+      // The lava is for the first screen and the last sign-up; the sections in between sit on calm black.
+      var showing = {}, watch = [document.querySelector(".hero"), document.querySelector(".again")];
+      var calm = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { showing[e.target.className] = e.isIntersecting; });
+        document.body.classList.toggle("calm", !Object.keys(showing).some(function (k) { return showing[k]; }));
+      }, { threshold: 0.15 });
+      watch.forEach(function (el) { if (el) calm.observe(el); });
+    }
     if (still) lava(3); else raf = requestAnimationFrame(frame);
   })();
 </script>
