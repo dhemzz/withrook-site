@@ -108,10 +108,9 @@
   .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; border: 0.5px solid var(--cover-edge); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 
   /* Cover mosaic */
-  .mos { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; padding: 8px 0 0; }
+  .mos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 8px 0 0; }
   .mos i, .stk i, .dk i, .gcard .cv { background-size: cover; background-position: center; border: 0.5px solid var(--cover-edge); }
   .mos i { aspect-ratio: 9 / 16; border-radius: 10px; }
-  .mos i.x { display: none; }
 
   /* The stat */
   .results { padding: var(--sec) 0 0; max-width: 720px; }
@@ -221,7 +220,6 @@
     .reel { width: min(300px, 80vw); }
     .mos { grid-template-columns: repeat(6, 1fr); gap: 5px; }
     .mos i { border-radius: 7px; }
-    .mos i.x { display: block; }
     .wrapd { grid-template-columns: 1fr; gap: 56px; }
     .gcards { grid-template-columns: 1fr; }
     .plans { grid-template-columns: 1fr; }
@@ -242,10 +240,22 @@
     .dk { width: 80px; height: 142px; }
     .pill { padding: 5px 10px; } .pill b { font-size: 12px; } .pill span { font-size: 11px; }
   }
+  /* Phones: once the email box scrolls away, a pill brings you back to it (hidden near the last call and after joining). */
+  .sticky { display: none; }
+  @media (max-width: 820px) {
+    .sticky { display: flex; position: fixed; z-index: 5; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); height: 52px; padding: 0 26px; align-items: center; border-radius: 26px;
+      background: var(--accent); color: var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+      transform: translate(-50%, 140%); opacity: 0; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s; pointer-events: none; }
+    .sticky.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  }
+  /* Headings arrive like the words in the reels: each word blurs and rises in as it scrolls into view. */
+  .rv .w { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(14px); transition: opacity 0.7s, filter 0.7s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i) * 55ms); }
+  .rv .in .w { opacity: 1; filter: none; transform: none; }
 </style>
 </head>
 <body>
   <canvas id="lava" aria-hidden="true"></canvas>
+  <a class="sticky" id="sticky" href="#join" aria-hidden="true" tabindex="-1">Get early access</a>
   <div id="grain" aria-hidden="true"></div>
   <div class="wrap">
     <header>
@@ -278,18 +288,18 @@
     </section>
 
     <section class="mos" aria-hidden="true">
-        <i style="background-image:url(img/pho.jpg)"></i>
+        <i style="background-image:url(img/pasta.jpg)"></i>
         <i style="background-image:url(img/cafe.jpg)"></i>
+        <i style="background-image:url(img/makeup.jpg)"></i>
         <i style="background-image:url(img/kettlebell.jpg)"></i>
-        <i style="background-image:url(img/falls.jpg)"></i>
-        <i style="background-image:url(img/grill.jpg)"></i>
+        <i style="background-image:url(img/beach.jpg)"></i>
+        <i style="background-image:url(img/concert.jpg)"></i>
         <i style="background-image:url(img/tower.jpg)"></i>
-        <i style="background-image:url(img/garden.jpg)"></i>
+        <i style="background-image:url(img/home.jpg)"></i>
+        <i style="background-image:url(img/falls.jpg)"></i>
+        <i style="background-image:url(img/pho.jpg)"></i>
         <i style="background-image:url(img/space.jpg)"></i>
-        <i style="background-image:url(img/mansion.jpg)"></i>
-        <i style="background-image:url(img/falls.jpg)" class="x"></i>
-        <i style="background-image:url(img/pho.jpg)" class="x"></i>
-        <i style="background-image:url(img/grill.jpg)" class="x"></i>
+        <i style="background-image:url(img/garden.jpg)"></i>
     </section>
 
     <section class="results">
@@ -312,7 +322,7 @@
       <div class="albums">
         <p class="k">Albums Rook makes on its own</p>
         <div class="decks">
-        <div class="dk"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/garden.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i><span class="pill"><b>Pasta night</b><span>12</span></span></div>
+        <div class="dk"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i><i style="background-image:url(img/pasta.jpg)"></i><span class="pill"><b>Pasta night</b><span>12</span></span></div>
         <div class="dk"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/tower.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i><span class="pill"><b>Leg day</b><span>9</span></span></div>
         <div class="dk"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i><i style="background-image:url(img/cafe.jpg)"></i><span class="pill"><b>CDMX</b><span>7</span></span></div>
         </div>
@@ -693,6 +703,52 @@
       resizeTimer = setTimeout(function () { var w = LW, h = LH; size(); if (still || w !== LW || h !== LH) lava((performance.now() - t0) / 1000 + 3); }, 150);
     });
     if (still) lava(3); else raf = requestAnimationFrame(frame);
+  })();
+</script>
+<script>
+  // Sticky sign-up pill on phones, and the word-by-word heading reveal.
+  (function () {
+    var sticky = document.getElementById("sticky");
+    var form = document.getElementById("join"), again = document.querySelector(".again");
+    if (sticky && form && window.IntersectionObserver) {
+      var formShowing = true, againShowing = false;
+      function update() {
+        var joined = form.querySelector("button").textContent === "You're in" || form.hidden;
+        var on = !formShowing && !againShowing && !joined;
+        sticky.classList.toggle("on", on);
+        sticky.setAttribute("aria-hidden", on ? "false" : "true");
+        sticky.tabIndex = on ? 0 : -1;
+      }
+      new IntersectionObserver(function (e) { formShowing = e[0].isIntersecting; update(); }).observe(form);
+      if (again) new IntersectionObserver(function (e) { againShowing = e[0].isIntersecting; update(); }).observe(again);
+      sticky.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(function () { form.querySelector("input[type=email]").focus({ preventScroll: true }); }, 500);
+      });
+    }
+    if (!window.IntersectionObserver || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var heads = document.querySelectorAll("h1, h2, .big, .bigsub");
+    heads.forEach(function (h) {
+      var i = 0, walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement("span");
+          w.className = "w"; w.style.setProperty("--i", i++); w.textContent = part;
+          frag.appendChild(w);
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+    document.documentElement.classList.add("rv");
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    heads.forEach(function (h) { seen.observe(h); });
   })();
 </script>
 </body>
