@@ -107,9 +107,8 @@
 
   /* The reel, playing muted in a 9:16 frame with a coral glow behind it, like a post in the app. */
   .reel { margin: 0; justify-self: center; position: relative; width: min(330px, 100%); }
-  .reel::before, .glowphone::before { content: ""; position: absolute; z-index: -1; inset: -18% -30%; border-radius: 50%;
-    background: radial-gradient(closest-side at 35% 40%, var(--g1, rgba(255,106,92,0.42)), transparent), radial-gradient(closest-side at 68% 65%, var(--g2, rgba(255,140,60,0.3)), transparent);
-    filter: blur(30px); opacity: 1; pointer-events: none; }
+  /* No coloured blobs behind the phones or the reel (Tye 12-20: too intense). Colour comes from the soft top glow of
+     each section, the way Wrapped does it; the phones only get a quiet shadow. */
   .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; border: 0.5px solid var(--cover-edge); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 
   /* The post glow, made the app's way (PostCoverGlow, as Wrapped uses it): the picture blurred, desaturated and darkened
@@ -245,7 +244,6 @@
     .trio::-webkit-scrollbar { display: none; }
     .trio figure { flex: 0 0 min(300px, 80vw); scroll-snap-align: start; }
     .swipehint { display: block; }
-    .glowphone::before { inset: -14% -26%; filter: blur(24px); }
     .again { text-align: left; }
     .again .sub { margin-left: 0; }
   }
