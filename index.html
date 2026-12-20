@@ -167,7 +167,11 @@
   .bar i.leadbar { background: linear-gradient(90deg, #FF4A3A, #FF7A4C, #FFB07A); box-shadow: 0 0 6px rgba(255,90,60,0.7); }
   .bar i { display: block; height: 100%; border-radius: 3px; }
   .rs { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
-  .rows .bar i:not(.leadbar) { background: rgba(244,239,234,0.14); }
+  /* Rows are split by hairline dividers, not bars (Tye 12-20: bars read as progress). */
+  .rows { gap: 0; }
+  .rows li { padding: 18px 0; border-bottom: 0.5px solid rgba(244,239,234,0.12); }
+  .rows li:first-child { padding-top: 0; }
+  .rows li:last-child { border-bottom: 0; }
   .albums { padding-top: 6px; }
   .decks { display: flex; justify-content: center; gap: 26px; padding: 18px 0 34px; }
   .dk { position: relative; width: 92px; height: 164px; }
@@ -363,10 +367,10 @@
         <p class="k">Rook brings them back</p>
         <h2>The right save <em class="d">on the right day</em></h2>
         <ul class="rows">
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pasta.jpg)"></i></span><div><p class="rt"><b>Lemon pasta</b><span class="lead1">Tonight</span></p><p class="rs">Saved in June. Your dinner reminder is at 5.</p><span class="bar"><i class="leadbar" style="width:100%"></i></span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/cafe.jpg)"></i><i style="background-image:url(img/tower.jpg)"></i></span><div><p class="rt"><b>Seafood towers</b><span>Thu</span></p><p class="rs">Only on Thursdays, so you hear about it that afternoon.</p><span class="bar"><i style="width:100%"></i></span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i></span><div><p class="rt"><b>Leg day</b><span>Sat</span></p><p class="rs">The 20 minute workout, with every set and rep.</p><span class="bar"><i style="width:100%"></i></span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i></span><div><p class="rt"><b>Tulum</b><span>Mar 14</span></p><p class="rs">Every spot you saved for the trip, on one map.</p><span class="bar"><i style="width:100%"></i></span></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pasta.jpg)"></i></span><div><p class="rt"><b>Lemon pasta</b><span class="lead1">Tonight</span></p><p class="rs">The recipe you saved in June, brought up at 5 so dinner is sorted.</p></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/sneakers.jpg)"></i><i style="background-image:url(img/concert.jpg)"></i></span><div><p class="rt"><b>Concert tickets</b><span>Tomorrow</span></p><p class="rs">Tickets you saved go on sale at 10. Rook reminds you right as they drop.</p></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/cafe.jpg)"></i><i style="background-image:url(img/tower.jpg)"></i></span><div><p class="rt"><b>Seafood towers</b><span>Thu</span></p><p class="rs">Only on Thursdays, so Rook brings it up that afternoon.</p></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i></span><div><p class="rt"><b>Tulum</b><span>Mar 14</span></p><p class="rs">Travel spots you saved for the trip, brought up right as you land.</p></div></li>
         </ul>
       </div>
       <div class="albums">
