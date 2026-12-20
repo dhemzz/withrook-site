@@ -183,6 +183,13 @@
     background: rgba(40,36,33,0.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 0.5px solid rgba(255,255,255,0.22); }
   .pill b { font-size: 13px; font-weight: 600; } .pill span { font-size: 12px; color: var(--muted); }
   .callout { margin-top: 18px; }
+  /* Planner: a real Plan my day screen from the app beside the reminders. */
+  .planner { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .planner .k { align-self: stretch; }
+  @media (min-width: 735px) { .planner .k { text-align: center; } }
+  .planner .phone { margin-top: 8px; }
+  .planner figcaption { margin-top: 22px; max-width: 30ch; text-align: center; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+
   /* Plan decks: name over count, so three pills never run into each other on a phone. */
   .decks .pill { flex-direction: column; gap: 1px; padding: 6px 12px; border-radius: 14px; bottom: -26px; }
   .decks { padding-bottom: 44px; }
@@ -373,14 +380,11 @@
         <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i></span><div><p class="rt"><b>Tulum</b><span>Mar 14</span></p><p class="rs">Travel spots you saved for the trip, brought up right as you land.</p></div></li>
         </ul>
       </div>
-      <div class="albums">
-        <p class="k">Or just ask, and Rook plans it</p>
-        <div class="decks">
-        <div class="dk"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/tower.jpg)"></i><i style="background-image:url(img/cafe.jpg)"></i><span class="pill"><b>Saturday out</b><span>4 stops</span></span></div>
-        <div class="dk"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i><i style="background-image:url(img/pasta.jpg)"></i><span class="pill"><b>This week</b><span>5 dinners</span></span></div>
-        <div class="dk"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/sneakers.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i><span class="pill"><b>Gym plan</b><span>3 days</span></span></div>
-        </div>
-      </div>
+      <figure class="planner">
+        <p class="k">Or ask, and Rook plans it</p>
+        <div class="phone"><div class="screen"><img class="shot" src="img/screens/plan-full.jpg" width="660" height="1434" loading="lazy" alt="Rook Ask, Plan my day: four stops from saved posts in Roma Norte, with travel times, Add to Calendar and Share plan"></div></div>
+        <figcaption>&ldquo;Plan my day&rdquo; turns your saved spots into a route, with times between stops and one tap to your calendar.</figcaption>
+      </figure>
     </section>
 
     <section data-wash class="gets" aria-label="What you get">
