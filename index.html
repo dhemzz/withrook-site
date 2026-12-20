@@ -561,7 +561,7 @@
           theme: "dark",
           callback: function (token) {
             botToken = token;
-            if (waitingForCheck) { waitingForCheck = false; form.requestSubmit(); }
+            if (waitingForCheck) { waitingForCheck = false; clearTimeout(window.rookStall); form.requestSubmit(); }
           },
           "expired-callback": function () { botToken = ""; },
           "error-callback": function () { botToken = ""; }
@@ -581,7 +581,15 @@
       event.preventDefault();
       var email = form.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("That email doesn't look right.", "err"); track("error", "email"); return; }
-      if (TURNSTILE_SITE_KEY && !botToken) { waitingForCheck = true; say("One moment…"); return; }
+      if (TURNSTILE_SITE_KEY && !botToken) {
+        waitingForCheck = true; say("One moment…");
+        // The bot check can stall (in-app browsers, blocked scripts): after 8 seconds, say what to do instead of spinning.
+        clearTimeout(window.rookStall);
+        window.rookStall = setTimeout(function () {
+          if (waitingForCheck && !botToken) say("Still checking. Tap Get early access again, or open withrook.app in Safari.", "err");
+        }, 8000);
+        return;
+      }
       button.disabled = true; say("Adding you…");
       track("submit"); flush();
       fetch(ENDPOINT, {
