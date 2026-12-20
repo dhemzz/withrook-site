@@ -48,6 +48,8 @@
   #grain { position: fixed; z-index: 0; inset: 0; pointer-events: none; background: url(img/grain.png); background-size: 160px; opacity: 0.09; mix-blend-mode: overlay; }
   .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   /* Key words: Instrument Serif italic in warm white, like Wrapped's big lines. Coral is kept for buttons, the lead count and bar. */
+  /* Italic only where the italic words sit on a line of their own (Tye 12-20): the hero's last line and the 1 in 3. */
+  h1 em { display: block; }
   em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--text); letter-spacing: 0; }
   h1, h2, h3 { font-weight: 300; text-wrap: balance; margin: 0; }
   /* Big lines in the reels' serif, upright, with italic key words, as in Wrapped (WrappedLine). */
@@ -155,7 +157,7 @@
   .rt { margin: 0; display: flex; justify-content: space-between; align-items: baseline; }
   .rt b { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1; }
   .rt span { font-family: var(--serif); font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--muted); }
-  .rt span.lead1 { font-style: italic; color: var(--accent); }
+  .rt span.lead1 { color: var(--accent); }
   .bar { display: block; height: 3px; border-radius: 2px; background: rgba(244,239,234,0.08); }
   .bar i.leadbar { background: linear-gradient(90deg, #FF4A3A, #FF7A4C, #FFB07A); box-shadow: 0 0 6px rgba(255,90,60,0.7); }
   .bar i { display: block; height: 100%; border-radius: 3px; }
@@ -219,7 +221,7 @@
   .plan .tag { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244,239,234,0.66); }
   .plan.pro2 .tag { color: var(--accent); }
   .plan h3 { margin: 0 0 18px; font-size: 34px; letter-spacing: -0.02em; }
-  .plan h3 .pro-word { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.12em; }
+  .plan h3 .pro-word { font-family: var(--serif); font-weight: 400; font-size: 1.12em; }
   .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .plan li { display: flex; gap: 10px; font-size: 16.5px; line-height: 1.45; color: rgba(244,239,234,0.86); }
   .plan li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: rgba(244,239,234,0.4); }
@@ -409,7 +411,7 @@
 
     <section class="again">
       <div class="wash" aria-hidden="true" style="--w:url(img/glow/kettlebell.jpg);--p1:156 158 151;--p2:153 99 76;--p3:76 109 153"></div>
-      <h2>Want in <em>early?</em></h2>
+      <h2>Want in early?</h2>
       <p class="sub">Invites go out in waves, in the order people joined. Every friend who joins with your link moves you up 25 spots.</p>
       <a class="cta" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.querySelector('#join input[type=email]').focus({preventScroll:true})},500)">Get early access</a>
     </section>
