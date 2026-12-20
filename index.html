@@ -83,6 +83,9 @@
     font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
   }
   button:disabled { opacity: 0.6; cursor: default; }
+  /* Ivory buttons with a coral dot (Tye 12-20): warm white never clashes with the photo glows, and the dot keeps Rook's coral in it. */
+  button, .cta, .sticky { background: #F4EFEA !important; color: #121010 !important; box-shadow: 0 0 0 0.5px rgba(255,255,255,0.4), 0 10px 30px rgba(0,0,0,0.45); }
+  #join button[type=submit]::after, .cta::after, .sticky::after { content: ""; display: inline-block; flex: none; width: 6px; height: 6px; margin-left: 10px; border-radius: 50%; background: var(--accent); vertical-align: middle; transform: translateY(-1px); }
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   #join .check:empty { display: none; }
   .perk, .callout { display: flex; gap: 12px; align-items: center; max-width: 440px; margin: 14px 0 0; padding: 14px 16px; border-radius: 18px;
