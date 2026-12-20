@@ -57,6 +57,9 @@
   .lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.45; margin: 0 0 30px; max-width: 34ch; }
   .sub { font-size: 19px; line-height: 1.45; margin: 0; max-width: 46ch; }
   section { position: relative; }
+  /* Spotify keeps type on calm ground. Here every heading, stat and coral keyword gets a soft dark halo, so it
+     stays readable when the lava drifts behind it. */
+  h1, h2, h3, .k, .lead, .sub, .big, .bigsub, .rt, .rows, .trio figcaption, .faq summary, .source { text-shadow: 0 0 2px rgba(6,5,5,0.7), 0 0 22px rgba(6,5,5,0.95), 0 0 48px rgba(6,5,5,0.8); }
 
   header { display: flex; align-items: center; gap: 10px; padding: 22px 0; }
   header img { width: 34px; height: 34px; border-radius: 9px; }
@@ -117,7 +120,7 @@
 
   /* Wrapped: topic bars and album decks */
   .wrapd { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: start; padding: var(--sec) 0 0; }
-  .rows { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 22px; max-width: 480px; }
+  .rows { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 26px; max-width: 480px; }
   .rows li { display: flex; gap: 14px; align-items: center; }
   .rows li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
   .stk { position: relative; width: 30px; height: 53px; flex: none; }
@@ -297,10 +300,10 @@
         <p class="k">What 87 saves look like in Rook</p>
         <h2>Sorted the second <em>you share them</em></h2>
         <ul class="rows">
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i></span><div><p class="rt"><b>Recipes</b><span class="lead1">34</span></p><span class="bar"><i style="width:100%;background:var(--accent)"></i></span><span class="rs">Ingredients and steps, ready to cook</span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i></span><div><p class="rt"><b>Workouts</b><span>20</span></p><span class="bar"><i style="width:59%;background:rgba(244,239,234,0.7)"></i></span><span class="rs">Sets and reps you can follow</span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/tower.jpg)"></i><i style="background-image:url(img/cafe.jpg)"></i></span><div><p class="rt"><b>Places to eat</b><span>14</span></p><span class="bar"><i style="width:41%;background:rgba(244,239,234,0.5)"></i></span><span class="rs">On a map, with what to order</span></div></li>
-        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i></span><div><p class="rt"><b>Trips</b><span>9</span></p><span class="bar"><i style="width:26%;background:rgba(244,239,234,0.38)"></i></span><span class="rs">Every stop mapped, with tips</span></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/pho.jpg)"></i></span><div><p class="rt"><b>Recipes</b><span class="lead1">34</span></p><span class="bar"><i style="width:100%;background:var(--accent)"></i></span></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/space.jpg)"></i><i style="background-image:url(img/kettlebell.jpg)"></i></span><div><p class="rt"><b>Workouts</b><span>20</span></p><span class="bar"><i style="width:59%;background:rgba(244,239,234,0.7)"></i></span></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/tower.jpg)"></i><i style="background-image:url(img/cafe.jpg)"></i></span><div><p class="rt"><b>Places to eat</b><span>14</span></p><span class="bar"><i style="width:41%;background:rgba(244,239,234,0.5)"></i></span></div></li>
+        <li><span class="stk" aria-hidden="true"><i style="background-image:url(img/mansion.jpg)"></i><i style="background-image:url(img/falls.jpg)"></i></span><div><p class="rt"><b>Trips</b><span>9</span></p><span class="bar"><i style="width:26%;background:rgba(244,239,234,0.38)"></i></span></div></li>
         </ul>
       </div>
       <div class="albums">
