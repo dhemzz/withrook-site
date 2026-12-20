@@ -302,9 +302,8 @@
   }
   /* Desktop only (Tye 12-20): fill the width, centre what floated. Phones keep their layout. */
   @media (min-width: 821px) {
-    .results { max-width: none; display: grid; grid-template-columns: 1.05fr 0.95fr; column-gap: 72px; align-items: end; }
-    .results .big, .results .bigsub { grid-column: 1; }
-    .results .sub { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0 0 22px; max-width: 42ch; }
+    .results { max-width: none; text-align: center; }
+    .results .bigsub, .results .sub { margin-left: auto; margin-right: auto; }
     .wrapd { align-items: center; }
     .getsgrid { grid-template-columns: 1fr; gap: 40px; }
     .bdshots { position: static; order: -1; width: min(640px, 100%); justify-self: center; gap: 24px; }
@@ -391,8 +390,8 @@
 
     <section class="results">
       <p class="big"><em>1 in 3</em></p>
-      <p class="bigsub">people who save recipes on social media actually make them.<sup>*</sup></p>
-      <p class="sub">The rest sit in a saved folder nobody opens. Rook takes the doom out of doomscrolling: the recipe shows up when you cook, the caf&eacute; when you&rsquo;re nearby, the workout when you get to the gym.</p>
+      <p class="bigsub">people who save recipes on social media actually use them.<sup>*</sup></p>
+      <p class="sub">The rest sit in a saved folder nobody opens.</p>
     </section>
 
     <section class="wrapd" aria-label="Rook brings your saves back">
@@ -456,7 +455,8 @@
 
     <section class="again">
       <div class="wash" aria-hidden="true" style="--w:url(img/glow/kettlebell.jpg);--p1:156 158 151;--p2:153 99 76;--p3:76 109 153"></div>
-      <h2>Want in early?</h2>
+      <p class="k">Want in early?</p>
+      <h2>Take the doom <em class="b">out of doomscrolling.</em></h2>
       <p class="sub">Invites go out in waves, in the order people joined. Every friend who joins with your link moves you up 25 spots.</p>
       <a class="cta" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.querySelector('#join input[type=email]').focus({preventScroll:true})},500)">Get early access</a>
     </section>
