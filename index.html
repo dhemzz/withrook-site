@@ -109,6 +109,11 @@
     filter: blur(30px); opacity: 1; pointer-events: none; }
   .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; border: 0.5px solid var(--cover-edge); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 
+  /* The post glow from the app's post page (Ambient in AmbientBackdrop.swift): the picture itself, blurred 48pt,
+     desaturated and darkened, at 0.46, strongest at the top of its section and gone by the middle. */
+  .wash { position: absolute; z-index: -1; top: -140px; left: 50%; width: 100vw; height: calc(100% + 140px); transform: translateX(-50%); overflow: hidden; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, rgba(0,0,0,0.6) 34%, transparent 62%); mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, rgba(0,0,0,0.6) 34%, transparent 62%); }
+  .wash::before { content: ""; position: absolute; inset: -80px; background: var(--w) center 30% / cover; filter: blur(48px) saturate(0.85) brightness(0.75); opacity: 0.6; }
   /* Cover mosaic */
   .mos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 8px 0 0; }
   .mos i, .stk i, .dk i, .gcard .cv { background-size: cover; background-position: center; border: 0.5px solid var(--cover-edge); }
@@ -289,7 +294,8 @@
       </figure>
     </section>
 
-    <section class="how" aria-label="How Rook works">
+    <section data-wash class="how" aria-label="How Rook works">
+      <div class="wash" aria-hidden="true" style="--w:url(img/screens/share.jpg)"></div>
             <p class="k">How it works</p>
       <h2>From a save to something you use</h2>
             <div class="trio">
@@ -300,7 +306,7 @@
       <p class="swipehint" aria-hidden="true">Swipe for the next step</p>
     </section>
 
-    <section class="mos" aria-hidden="true">
+    <section data-wash class="mos" aria-hidden="true">
         <i style="background-image:url(img/pasta.jpg)"></i>
         <i style="background-image:url(img/cafe.jpg)"></i>
         <i style="background-image:url(img/sneakers.jpg)"></i>
@@ -321,7 +327,8 @@
       <p class="sub">The rest sit in a folder nobody opens. Rook is here to take the doom out of doomscrolling, so the recipes, places and tips you find actually get used.</p>
     </section>
 
-    <section class="wrapd" aria-label="An example library">
+    <section data-wash class="wrapd" aria-label="An example library">
+      <div class="wash" aria-hidden="true" style="--w:url(img/pho.jpg)"></div>
       <div>
         <p class="k">What 87 saves look like in Rook</p>
         <h2>Sorted the second you share them</h2>
@@ -343,7 +350,8 @@
       </div>
     </section>
 
-    <section class="gets" aria-label="What you get">
+    <section data-wash class="gets" aria-label="What you get">
+      <div class="wash" aria-hidden="true" style="--w:url(img/cafe.jpg)"></div>
       <p class="k">What you get from each one</p>
       <h2>Every save, ready to use</h2>
       <div class="gcards">
@@ -684,8 +692,8 @@
           }
           if (al <= 0) { d[o] = 0; d[o + 1] = 0; d[o + 2] = 0; d[o + 3] = 0; o += 4; continue; }
           var n2 = fbm(u * 3.2 + w2 * 1.5, v * 5 - t * .8, t * .9 + 20), e = sst(.02, .4, f), hh = Math.min(1, Math.max(0, sst(.3, .85, f) + (n2 - .5) * 1.1 * e)), k = sst(.75, 1.05, f);
-          var r = 120 + (255 - 120) * e, gg = 26 + (92 - 26) * e, b = 8 + (24 - 8) * e; // ember -> flame (was violet -> coral)
-          r += (255 - r) * hh * .45; gg += (150 - gg) * hh * .45; b += (30 - b) * hh * .45; r += (255 - r) * k * .5; gg += (196 - gg) * k * .5; b += (90 - b) * k * .5;
+          var r = 95 + (255 - 95) * e, gg = 18 + (72 - 18) * e, b = 135 + (54 - 135) * e;
+          r += (255 - r) * hh * .45; gg += (130 - gg) * hh * .45; b += (40 - b) * hh * .45; r += (255 - r) * k * .5; gg += (190 - gg) * k * .5; b += (120 - b) * k * .5;
           d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255 * al * .88; o += 4;
         }
       }
@@ -706,13 +714,14 @@
       resizeTimer = setTimeout(function () { var w = LW, h = LH; size(); if (still || w !== LW || h !== LH) lava((performance.now() - t0) / 1000 + 3); }, 150);
     });
     if (window.IntersectionObserver) {
-      // The lava is for the first screen and the last sign-up; the sections in between sit on calm black.
-      var showing = {}, watch = [document.querySelector(".hero"), document.querySelector(".again")];
-      var calm = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { showing[e.target.className] = e.isIntersecting; });
-        document.body.classList.toggle("calm", !Object.keys(showing).some(function (k) { return showing[k]; }));
-      }, { threshold: 0.15 });
-      watch.forEach(function (el) { if (el) calm.observe(el); });
+      // Colour follows the screen: sections showing posts or app screens get the post's own glow (like the app's post
+      // page) and the lava steps back; sections with no pictures get the lava, so they're never flat black.
+      var mid = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) document.body.classList.toggle("calm", e.target.hasAttribute("data-wash"));
+        });
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      document.querySelectorAll(".wrap > section").forEach(function (el) { mid.observe(el); });
     }
     if (still) lava(3); else raf = requestAnimationFrame(frame);
   })();
